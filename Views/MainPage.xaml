@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LandRoverServiceTool.Views.MainPage"
+             BackgroundColor="{StaticResource Paper}"
+             Title="Service">
+    <ScrollView>
+        <VerticalStackLayout Padding="24,42" Spacing="18" MaximumWidthRequest="720">
+            <Label Text="FIELD NOTE  /  JAGUAR LAND ROVER" FontSize="12" TextColor="{StaticResource Copper}" CharacterSpacing="2" />
+            <Label Text="Service check" FontSize="34" FontAttributes="Bold" />
+            <Label Text="A guided diagnostic session for supported JLR vehicles." FontSize="17" TextColor="{StaticResource MutedInk}" />
+            <BoxView HeightRequest="1" Color="#D5D7CC" Margin="0,6,0,4" />
+            <Label x:Name="StatusLabel" Text="Adapter not connected" FontSize="16" FontAttributes="Bold" />
+            <Button Text="Connect adapter" Clicked="OnConnectClicked" />
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="12" Padding="0,10">
+                <Label Grid.Row="0" Text="Model" TextColor="{StaticResource MutedInk}" />
+                <Label Grid.Row="0" Grid.Column="1" x:Name="VehicleLabel" Text="-" HorizontalTextAlignment="End" />
+                <Label Grid.Row="1" Text="VIN" TextColor="{StaticResource MutedInk}" />
+                <Label Grid.Row="1" Grid.Column="1" x:Name="VinLabel" Text="-" HorizontalTextAlignment="End" />
+                <Label Grid.Row="2" Text="Service reminder" TextColor="{StaticResource MutedInk}" />
+                <Label Grid.Row="2" Grid.Column="1" x:Name="ReminderLabel" Text="-" HorizontalTextAlignment="End" />
+                <Label Grid.Row="3" Text="Oil level" TextColor="{StaticResource MutedInk}" />
+                <Label Grid.Row="3" Grid.Column="1" x:Name="OilLevelLabel" Text="-" HorizontalTextAlignment="End" />
+                <Label Grid.Row="4" Text="Oil filter" TextColor="{StaticResource MutedInk}" />
+                <Label Grid.Row="4" Grid.Column="1" x:Name="OilFilterLabel" Text="-" HorizontalTextAlignment="End" />
+            </Grid>
+            <Label x:Name="CatalogLabel" Text="Vehicle catalog match: pending scan" FontSize="13" TextColor="{StaticResource MutedInk}" />
+            <Button Text="Read vehicle and faults" Clicked="OnReadClicked" IsEnabled="False" x:Name="ReadButton" />
+            <HorizontalStackLayout Spacing="10">
+                <CheckBox x:Name="ServiceConfirmedCheckBox" CheckedChanged="OnServiceConfirmedChanged" IsEnabled="False" />
+                <Label Text="I confirm the oil and filter service is complete." VerticalTextAlignment="Center" FontSize="13" />
+            </HorizontalStackLayout>
+            <Button Text="Reset service reminder" Clicked="OnResetClicked" IsEnabled="False" x:Name="ResetButton" BackgroundColor="{StaticResource Copper}" />
+            <Label x:Name="SafetyLabel" Text="Reset stays locked until required maintenance evidence is available." FontSize="13" TextColor="{StaticResource MutedInk}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

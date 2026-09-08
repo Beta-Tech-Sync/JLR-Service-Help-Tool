@@ -1,0 +1,14 @@
+{
+  "profiles": {
+    "LandRoverServiceTool": {
+      "commandName": "MsixPackage"
+    },
+    "Profile 1": {
+      "commandName": "Project",
+      "commandLineArgs": "Deploy.MD",
+      "workingDirectory": "C:\\Users\\tonyw\\Build JLR Service",
+      "sqlDebugging": true,
+      "jsWebView2Debugging": true
+    }
+  }
+}

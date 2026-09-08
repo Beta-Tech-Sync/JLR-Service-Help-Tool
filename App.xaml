@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LandRoverServiceTool.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <Color x:Key="Ink">#173B3B</Color>
+            <Color x:Key="MutedInk">#5E7370</Color>
+            <Color x:Key="Paper">#F4F1EA</Color>
+            <Color x:Key="Teal">#0B5D5E</Color>
+            <Color x:Key="Copper">#C56B3D</Color>
+            <Style TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource Ink}" />
+            </Style>
+            <Style TargetType="Button">
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="Padding" Value="18,12" />
+                <Setter Property="BackgroundColor" Value="{StaticResource Teal}" />
+                <Setter Property="TextColor" Value="White" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
