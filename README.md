@@ -4,7 +4,7 @@ A consumer-friendly Android and Windows starter for supported Jaguar and Land Ro
 
 ## Current status
 
-This first slice includes the MAUI UI, a layered diagnostic adapter contract, generic vehicle identity, a safe demo adapter, vehicle/fault read workflow, and a guarded service-reset workflow. The reset gate requires a normal oil-level reading, confirmation that the oil filter was replaced, and user confirmation that the service is complete. The demo adapter deliberately reports sensor values as unknown and service reset as unsupported; no ECU write is sent.
+This first slice includes the MAUI UI, a layered diagnostic adapter contract, generic vehicle identity, a safe demo adapter, vehicle/fault read workflow, and a guarded service-reset workflow. The reset gate now requires an active adapter connection, an explicit `ResetServiceReminder` capability, a normal oil-level reading, confirmation that the oil filter was replaced, user confirmation that the service is complete, and a post-reset verification read that confirms the reminder is actually cleared. The demo adapter deliberately reports sensor values as unknown and service reset as unsupported; no ECU write is sent.
 
 The app includes a local catalog seed for common Jaguar and Land Rover model lines. After the adapter reads the VIN and vehicle identity, the app automatically matches the vehicle without manual model selection. The catalog is a model-lookup aid, not proof of diagnostic support: "all models" requires verified protocol coverage per model year, engine, market, control module, and adapter. Unknown matches and unsupported capabilities remain unavailable.
 
@@ -32,4 +32,4 @@ Open `LandRoverServiceTool.csproj` in Visual Studio and choose either an Android
 - `Models/MaintenanceStatus.cs`: oil-level, oil-filter, and service-completion safety state
 - `Models/VehicleCatalogEntry.cs` and `Services/VehicleCatalog.cs`: automatic model matching
 
-A real adapter implementation must be added behind `IDiagnosticAdapter`. It should identify Jaguar or Land Rover vehicles from the VIN, validate model/module compatibility, and explicitly report supported operations before any write. The reset path now requires both a catalog match and adapter capability. Do not add immobilizer operations, arbitrary ECU coding, or forced DPF procedures to the consumer workflow.
+A real adapter implementation must be added behind `IDiagnosticAdapter`. It should identify Jaguar or Land Rover vehicles from the VIN, validate model/module compatibility, and explicitly report supported operations before any write. The reset path now requires an active connection, a catalog match, adapter capability, and a verified post-reset reread before success is reported. Do not add immobilizer operations, arbitrary ECU coding, or forced DPF procedures to the consumer workflow.

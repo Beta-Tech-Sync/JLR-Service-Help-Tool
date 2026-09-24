@@ -16,7 +16,12 @@ public sealed class ServiceWorkflow(IDiagnosticAdapter adapter)
         bool vehicleCatalogMatch,
         CancellationToken cancellationToken = default)
     {
-        if (!adapter.SupportsServiceReset)
+        cancellationToken.ThrowIfCancellationRequested();
+
+        if (!adapter.IsConnected)
+            throw new InvalidOperationException("Connect an adapter before attempting a service reset.");
+
+        if (!adapter.Capabilities.ResetServiceReminder)
             throw new NotSupportedException("This adapter does not support the JLR service-reset command.");
 
         if (!vehicleCatalogMatch)
@@ -25,6 +30,16 @@ public sealed class ServiceWorkflow(IDiagnosticAdapter adapter)
         if (!maintenance.IsResetReady)
             throw new InvalidOperationException("Reset is blocked until oil level is normal, the oil filter is confirmed replaced, and the service is confirmed complete.");
 
-        return await adapter.ResetServiceReminderAsync(cancellationToken);
+        var resetExecuted = await adapter.ResetServiceReminderAsync(cancellationToken);
+        if (!resetExecuted)
+            return false;
+
+        cancellationToken.ThrowIfCancellationRequested();
+
+        var vehicleAfterReset = await adapter.ReadVehicleAsync(cancellationToken);
+        if (vehicleAfterReset.ServiceReminderActive)
+            throw new InvalidOperationException("The adapter reported success, but the service reminder is still active.");
+
+        return true;
     }
 }
