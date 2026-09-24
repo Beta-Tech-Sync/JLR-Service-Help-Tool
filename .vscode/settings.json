@@ -12,6 +12,8 @@
         "ForEach-Object": true,
         "Copy-Item": true,
         "ren": true,
-        "dotnet clean": true
-    }
+        "dotnet clean": true,
+        "git commit": true
+    },
+    "dotnet.defaultSolution": "VehicleServiceTool.sln"
 }
