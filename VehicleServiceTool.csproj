@@ -2,16 +2,17 @@
   <PropertyGroup>
     <TargetFramework>net10.0-windows10.0.19041</TargetFramework>
     <OutputType>Exe</OutputType>
-    <RootNamespace>LandRoverServiceTool</RootNamespace>
+    <RootNamespace>VehicleServiceTool</RootNamespace>
     <UseMaui>true</UseMaui>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <ApplicationTitle>Land Rover Service Tool</ApplicationTitle>
-    <ApplicationId>com.example.landrover.service.tool</ApplicationId>
+    <ApplicationTitle>Universal Vehicle Service Tool</ApplicationTitle>
+    <ApplicationId>com.example.vehicle.service.tool</ApplicationId>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="VehicleServiceTool.Core\VehicleServiceTool.Core.csproj" />
     <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.20" />
     <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#0B5D5E" />
     <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#F4F1EA" BaseSize="128,128" />

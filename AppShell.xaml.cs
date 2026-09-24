@@ -1,4 +1,4 @@
-namespace LandRoverServiceTool;
+namespace VehicleServiceTool;
 
 public partial class AppShell : Shell
 {

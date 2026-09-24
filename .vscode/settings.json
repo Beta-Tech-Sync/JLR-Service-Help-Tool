@@ -1,0 +1,17 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^dotnet --list-sdks$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "dotnet test": true,
+        "/^dotnet workload restore 2>&1$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "ForEach-Object": true,
+        "Copy-Item": true,
+        "ren": true,
+        "dotnet clean": true
+    }
+}

@@ -1,6 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 
-namespace LandRoverServiceTool;
+namespace VehicleServiceTool;
 
 public partial class App : Application
 {

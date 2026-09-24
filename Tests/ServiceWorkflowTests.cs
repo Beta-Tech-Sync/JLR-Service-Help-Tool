@@ -1,29 +1,43 @@
-using LandRoverServiceTool.Services;
-using LandRoverServiceTool.Models;
+using VehicleServiceTool.Services;
+using VehicleServiceTool.Models;
 using Xunit;
+using System;
 using System.Threading.Tasks;
 
-namespace LandRoverServiceTool.Tests;
+namespace VehicleServiceTool.Tests;
 
-public sealed class ServiceWorkflowTests
+public sealed class ServiceResetWorkflowTests
 {
     [Fact]
-    public void Catalog_matches_the_demo_vehicle_without_manual_selection()
+    public void Vehicle_support_matrix_identifies_supported_vehicles()
     {
-        var vehicle = new VehicleSnapshot("SALDEMO", "Jaguar Land Rover", "Land Rover", "Discovery 4", 2013, "3.0 V6 diesel", true);
+        var vehicle = new VehicleIdentity(
+            VIN: "DEMO-DLC-2013",
+            Make: "Universal Motors",
+            Model: "Demo Vehicle",
+            Year: 2013,
+            EngineType: "3.0L",
+            Transmission: "Automatic");
 
-        var match = new VehicleCatalog().Find(vehicle);
+        var matrix = new VehicleSupportMatrix();
+        var supported = matrix.IsVehicleSupported(vehicle);
 
-        Assert.NotNull(match);
-        Assert.Equal("Discovery 4", match.Model);
+        Assert.True(supported);
     }
 
     [Fact]
-    public async Task Demo_adapter_refuses_service_reset()
+    public async Task Demo_adapter_throws_on_reset_without_capability()
     {
-        var workflow = new ServiceWorkflow(new DemoDiagnosticAdapter());
+        var workflow = new ServiceResetWorkflow(new DemoDiagnosticAdapter());
         await workflow.ConnectAsync();
 
-        await Assert.ThrowsAsync<NotSupportedException>(() => workflow.ResetServiceReminderAsync(new MaintenanceStatus(OilLevelState.Normal, OilFilterState.Replaced, true), true));
+        var maintenance = new[]
+        {
+            new MaintenanceRecord(MaintenanceType.OilChange, true, DateTime.Now, "Oil changed"),
+            new MaintenanceRecord(MaintenanceType.FilterReplacement, true, DateTime.Now, "Filter replaced")
+        };
+
+        await Assert.ThrowsAsync<NotSupportedException>(() => 
+            workflow.ResetServiceCodesAsync(maintenance, disclaimerAccepted: true));
     }
 }

@@ -1,4 +1,4 @@
-namespace LandRoverServiceTool;
+namespace VehicleServiceTool;
 
 public static class MauiProgram
 {

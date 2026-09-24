@@ -1,8 +1,8 @@
 using System.Runtime.CompilerServices;
-using LandRoverServiceTool.Models;
-using LandRoverServiceTool.Services;
+using VehicleServiceTool.Models;
+using VehicleServiceTool.Services;
 
-namespace LandRoverServiceTool.Views;
+namespace VehicleServiceTool.Views;
 
 public partial class MainPage : ContentPage
 {
