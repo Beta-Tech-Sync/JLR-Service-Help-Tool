@@ -38,7 +38,10 @@ jobs:
       env:
         Configuration: ${{ matrix.configuration }}
 
-    - name: Restore the test project
+    - name: Restore required test workloads
+      run: dotnet workload restore $env:Test_Project_Path
+
+    - name: Restore the test project packages
       run: dotnet restore $env:Test_Project_Path
 
     - name: Execute unit tests
