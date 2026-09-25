@@ -15,8 +15,8 @@ jobs:
     runs-on: windows-latest
 
     env:
-      App_Project_Path: VehicleServiceTool.csproj
-      Test_Project_Path: Tests/VehicleServiceTool.Tests.csproj
+      App_Project_Path: ./VehicleServiceTool.csproj
+      Test_Project_Path: ./Tests/VehicleServiceTool.Tests.csproj
 
     steps:
     - name: Checkout
