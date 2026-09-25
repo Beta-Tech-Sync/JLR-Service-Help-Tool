@@ -28,7 +28,7 @@ jobs:
         global-json-file: global.json
 
     - name: Install required MAUI workloads
-      run: dotnet workload restore $env:App_Project_Path
+      run: dotnet workload install maui-windows --skip-manifest-update
 
     - name: Restore the app project
       run: dotnet restore $env:App_Project_Path
@@ -37,9 +37,6 @@ jobs:
       run: dotnet build $env:App_Project_Path --configuration $env:Configuration --no-restore
       env:
         Configuration: ${{ matrix.configuration }}
-
-    - name: Restore required test workloads
-      run: dotnet workload restore $env:Test_Project_Path
 
     - name: Restore the test project packages
       run: dotnet restore $env:Test_Project_Path
