@@ -1,4 +1,4 @@
-# Land Rover Service Tool
+# Beta Service Tool
 
 A consumer-friendly Android and Windows starter for supported Jaguar and Land Rover vehicles, including the 2013 Land Rover Discovery 4 3.0 V6 diesel.
 
