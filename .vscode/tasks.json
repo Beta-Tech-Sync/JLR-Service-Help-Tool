@@ -7,6 +7,13 @@
 			"group": "build",
 			"problemMatcher": [],
 			"label": "dotnet: build"
+		},
+		{
+			"type": "dotnet",
+			"task": "clean",
+			"group": "clean",
+			"problemMatcher": [],
+			"label": "dotnet: clean"
 		}
 	]
 }

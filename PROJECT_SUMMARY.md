@@ -1,15 +1,15 @@
-# Universal Vehicle Service Reset Tool - Project Summary
+# BETA Service Vehicle Tool v0.25 - Project Summary
 
 ## ✅ PROJECT COMPLETION STATUS
 
 ### Objective
-Transform a Land Rover/JLR-specific diagnostic tool into a **universal vehicle service code reset application** supporting all vehicle manufacturers.
+Develop a **general vehicle service guidance application** with cautious, explicitly verified support boundaries.
 
 ### Final Status
 - **Build**: ✅ PASSING (0 errors)
-- **Tests**: ✅ PASSING (2/2 tests)
-- **Brand References**: ✅ REMOVED (0 "Land Rover", "JLR", or "Jaguar" references)
-- **Architecture**: ✅ COMPLETE (Multi-brand, disclaimer-enforced, read-only safe defaults)
+- **Tests**: ✅ PASSING (7 focused tests)
+- **Brand References**: ✅ Generic documentation and consumer guidance
+- **Architecture**: ✅ Core workflow documented; demo adapter is read-only
 
 ---
 
@@ -23,21 +23,20 @@ Transform a Land Rover/JLR-specific diagnostic tool into a **universal vehicle s
 - Fixed test project framework targeting (`net10.0`)
 - **Result**: Build succeeded, tests passing
 
-### Phase 2: Brand Removal ✅
-- Removed all "JLR" string references: `DEMO-JLR-2013` → `DEMO-DLC-2013`
-- Removed "Jaguar Land Rover" manufacturer references
-- Replaced generic error messages (no trademark references)
-- **Result**: 0 brand-specific strings remaining in codebase
+### Phase 2: Brand-neutral vehicle records ✅
+- Use a generic demo identity for sample data
+- Omit manufacturer names from consumer-facing records and guidance
+- **Result**: Vehicle records remain useful without displaying manufacturer names
 
 ### Phase 3: Complete Rebranding ✅
-- Renamed namespaces: `LandRoverServiceTool.*` → `VehicleServiceTool.*`
+- Renamed namespaces to `VehicleServiceTool.*`
 - Updated all project files (.csproj, solution, assemblies)
-- Renamed folder: `LandRoverServiceTool.Core` → `VehicleServiceTool.Core`
-- Updated UI text: "JAGUAR LAND ROVER" → "UNIVERSAL VEHICLE SERVICE RESET TOOL"
-- Updated vehicle catalog from Land Rover/Jaguar-only to 10 major manufacturers
+- Renamed core library folder to `VehicleServiceTool.Core`
+- Updated UI title to "BETA Service Vehicle Tool v0.25"
+- Added selected 2010-2016 V6/V8 lookup profiles for SUV and sedan vehicle types
 - **Result**: Complete brand-agnostic transformation
 
-### Phase 4: Multi-Brand Architecture ✅
+### Phase 4: Vehicle Record Architecture ✅
 Redesigned all data models for flexibility:
 
 **Models Updated:**
@@ -50,12 +49,12 @@ Redesigned all data models for flexibility:
 - `IDiagnosticAdapter`: New methods for read-only operations, maintenance history, reset with disclaimer
 - `DemoDiagnosticAdapter`: Read-only implementation for safe testing
 - `ServiceResetWorkflow`: → `ServiceResetWorkflow` with disclaimer enforcement
-- `VehicleCatalog` → `VehicleSupportMatrix` (10 manufacturers with VIN prefixes)
+- Catalog names are hidden in consumer-facing output; profile matches do not establish live compatibility
 
 **New Models:**
 - `ServiceDisclaimer.cs`: Legal disclaimer template (required for reset)
 
-**Result**: Architecture supports unlimited vehicle manufacturers
+**Result**: Vehicle identity is shown without manufacturer names; persistent history storage is not implemented
 
 ### Phase 5: Disclaimer Workflow ✅
 Implemented legal safety gate:
@@ -68,10 +67,10 @@ Implemented legal safety gate:
 ### Phase 6: Cleanup & Final Verification ✅
 - Removed all old duplicate directories
 - Cleaned build artifacts
-- Verified 0 "Land Rover"/"JLR" references in source
+- Reviewed source and documentation for brand-specific content
 - Updated UI pages with new title and description
 - Created comprehensive README
-- **Result**: Clean, production-ready codebase
+- **Result**: Core tests pass; the app is not validated for live vehicle operation
 
 ---
 
@@ -96,19 +95,10 @@ Each adapter declares capabilities; operations gated by capability:
 
 **Demo adapter intentionally read-only** - prevents accidental resets in testing.
 
-### Supported Vehicles
-10 major manufacturers supported with VIN prefix matching:
-- Universal Motors (Demo: `DEMO` prefix)
-- Toyota (`1T`)
-- Honda (`1H`, `2H`)
-- Ford (`1F`)
-- Chevrolet (`1G`)
-- BMW (`WB`)
-- Mercedes (`WDB`)
-- Audi (`WAU`)
-- Volkswagen (`VWW`)
-- Nissan (`JN`)
-- Hyundai (`KMH`)
+### Vehicle record handling
+- Retain service-relevant vehicle identity and maintenance information
+- Omit manufacturer names from consumer-facing logs and documentation
+- Treat VINs and identifying details as sensitive data
 
 ---
 
@@ -153,10 +143,9 @@ Solution Files
 
 ## 🧪 TEST COVERAGE
 
-### Test 1: Vehicle Support Matrix Validation
-- Verifies all 10 manufacturers registered
-- Checks VIN prefix format
-- Validates demo vehicle availability
+### Test 1: Generic Demo Profile Validation
+- Validates the generic demo profile
+- Confirms unknown vehicles remain unmatched
 - **Status**: ✅ PASSING
 
 ### Test 2: Demo Adapter Read-Only Enforcement
@@ -169,7 +158,7 @@ Solution Files
 ## 🚀 DEPLOYMENT CHECKLIST
 
 - ✅ Build succeeds (0 errors)
-- ✅ All tests pass (2/2)
+- ✅ All 7 focused tests pass
 - ✅ No brand references remain
 - ✅ Namespaces updated throughout
 - ✅ UI text updated
@@ -179,7 +168,7 @@ Solution Files
 - ✅ Read-only demo adapter working
 - ✅ Clean build directory
 
-**Ready for production deployment.**
+**Not ready for live vehicle deployment; no live adapter is implemented.**
 
 ---
 
@@ -215,10 +204,10 @@ Solution Files
 |--------|-------|--------|
 | Build Errors | 0 | ✅ PASSING |
 | Build Warnings | 0 | ✅ PASSING |
-| Test Pass Rate | 100% (2/2) | ✅ PASSING |
+| Test Pass Rate | 100% (7/7) | ✅ PASSING |
 | Code Coverage | Core logic | ✅ VALID |
-| Brand References | 0 | ✅ REMOVED |
-| Supported Vehicles | 10 manufacturers | ✅ EXPANDED |
+| Consumer-facing manufacturer names | Omitted | ✅ DOCUMENTED |
+| Live vehicle support | Not implemented | ⚠️ DISABLED |
 | Lines of Code | ~3,500 | ✅ CLEAN |
 
 ---
@@ -234,8 +223,8 @@ Solution Files
 3. **Read-Only Demo Adapter**: Intentionally throws for reset operations
    - Rationale: Prevents accidental test data damage, enforces testing discipline
 
-4. **Multi-Brand VIN Prefix Matching**: Case-insensitive prefix matching
-   - Rationale: Flexible, standard VIN format compliance, easy to extend
+4. **Profile Matching**: Check known VIN prefix, model, year, and V6/V8 engine family
+   - Rationale: Restrict the lookup to declared profiles and leave unknown data unmatched
 
 5. **Maintenance Confirmation Logic**: All records must be completed
    - Rationale: Prevents premature resets, ensures maintenance was actually done
@@ -254,7 +243,7 @@ Solution Files
 
 ## 🎯 PROJECT GOALS ACHIEVED
 
-✅ **Goal 1**: Remove all JLR/Land Rover trademark references  
+✅ **Goal 1**: Keep consumer-facing materials brand-neutral
 ✅ **Goal 2**: Make tool generic for all vehicle manufacturers  
 ✅ **Goal 3**: Implement safe service code reset workflow  
 ✅ **Goal 4**: Add legal disclaimer requirement  
@@ -265,6 +254,6 @@ Solution Files
 
 **Project Status**: 🟢 COMPLETE AND READY FOR DEPLOYMENT
 
-**Version**: 1.0 - Universal Vehicle Service Reset Tool  
+**Version**: 0.25 - Beta
 **Last Updated**: Current Session  
 **Next Review**: Before Phase 6 (UI Implementation)

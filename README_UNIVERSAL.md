@@ -1,11 +1,11 @@
-# Universal Vehicle Service Reset Tool
+# BETA Service Vehicle Tool v0.25
 
-A MAUI-based diagnostic tool for technicians to safely reset vehicle service codes after completing required maintenance. This tool supports multiple vehicle manufacturers and enforces a legal disclaimer workflow to prevent misuse.
+A beta MAUI application for consumer vehicle-service guidance. Its demo adapter is read-only; no live vehicle diagnostic or reset operation is implemented.
 
 ## Features
 
-- **Multi-Brand Support**: Works with Toyota, Honda, Ford, Chevrolet, BMW, Mercedes, Audi, Volkswagen, Nissan, Hyundai, and extensible for additional manufacturers
-- **Service Code Reading**: Read active service codes for supported vehicles
+- **Vehicle records**: Retain vehicle identity and service information while omitting brand names from consumer-facing displays and documents
+- **Service Code Reading**: Adapter contract only; no live vehicle adapter is implemented
 - **Maintenance Tracking**: Record completed maintenance with dates and notes
 - **Disclaimer Workflow**: Legal safety gate requiring technician acceptance before reset
 - **Read-Only Demo Adapter**: Safe testing environment with demo vehicle support
@@ -86,22 +86,9 @@ The workflow enforces **all** conditions before reset:
 
 If **any** condition fails, reset is rejected with a specific error message.
 
-## Vehicle Support Matrix
+## Vehicle Lookup Profiles
 
-Currently supported manufacturers:
-- Universal Motors (Demo Vehicle - VIN prefix: `DEMO`)
-- Toyota (VIN prefix: `1T`)
-- Honda (VIN prefix: `1H`, `2H`)
-- Ford (VIN prefix: `1F`)
-- Chevrolet (VIN prefix: `1G`)
-- BMW (VIN prefix: `WB`)
-- Mercedes-Benz (VIN prefix: `WDB`)
-- Audi (VIN prefix: `WAU`)
-- Volkswagen (VIN prefix: `WVW`)
-- Nissan (VIN prefix: `JN`)
-- Hyundai (VIN prefix: `KMH`)
-
-To add support for a new manufacturer, update `VehicleSupportMatrix.cs` with appropriate VIN prefix and vehicle models.
+The lookup catalog retains selected vehicle records from 2010-2016, including SUV and sedan profiles with V6 or V8 engine-family labels. Manufacturer names are not displayed in consumer-facing records. These are lookup profiles only, not a certified support list: model year, engine, market, control module, and adapter compatibility must be independently verified. The app does not persist a vehicle log to disk yet, and VINs should be treated as sensitive data.
 
 ## Building the Project
 
@@ -124,10 +111,10 @@ dotnet build -f net10.0-windows
 
 ## Testing
 
-Two test suites validate the core functionality:
+Focused tests validate the core functionality:
 
-1. **VehicleSupportMatrixTest**: Verifies all 10 manufacturers are registered with valid VIN prefixes
-2. **DemoAdapterReadOnlyTest**: Confirms demo adapter enforces read-only restrictions
+1. **VehicleCatalog tests**: Check selected V6/V8 profile matching and reject unknown engine/year data
+2. **Workflow tests**: Confirm capability gating, checklist validation, and demo read-only behavior
 
 ```bash
 dotnet test Tests/VehicleServiceTool.Tests.csproj
@@ -193,8 +180,8 @@ This tool requires technicians to accept a legal disclaimer before use. The disc
 ## Troubleshooting
 
 ### "Vehicle Not Supported"
-- Verify VIN prefix matches an entry in `VehicleSupportMatrix`
-- Add new manufacturer if vehicle is not in the list
+- Verify the profile, year, engine family, market, control module, and adapter
+- Treat a profile match as a lookup hint only, not confirmation of diagnostic support
 
 ### "Maintenance Not Completed"
 - Ensure all maintenance records are marked as completed
@@ -232,5 +219,5 @@ See LICENSE file for details.
 ---
 
 **Last Updated**: Current Session  
-**Version**: 1.0 (Universal Vehicle Service)  
-**Status**: ✅ Build Passing | ✅ Tests Passing (2/2) | ✅ No JLR/Land Rover References
+**Version**: 0.25 (Beta)
+**Status**: Core tests run separately; the MAUI app requires the matching workload, and the demo adapter is read-only.

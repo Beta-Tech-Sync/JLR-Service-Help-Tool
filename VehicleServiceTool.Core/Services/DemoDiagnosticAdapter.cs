@@ -5,6 +5,7 @@ namespace VehicleServiceTool.Services;
 public sealed class DemoDiagnosticAdapter : IDiagnosticAdapter
 {
     public bool IsConnected { get; private set; }
+
     public DiagnosticCapabilities Capabilities => DiagnosticCapabilities.ReadOnly;
 
     public Task ConnectAsync(CancellationToken cancellationToken = default)
@@ -16,47 +17,51 @@ public sealed class DemoDiagnosticAdapter : IDiagnosticAdapter
     public Task<VehicleIdentity> ReadVehicleAsync(CancellationToken cancellationToken = default)
     {
         EnsureConnected();
+
         return Task.FromResult(new VehicleIdentity(
-            VIN: "DEMO-DLC-2013",
-            Make: "Universal Motors",
-            Model: "Demo Vehicle",
+            VIN: "DEMO-VEHICLE-2013",
+            Make: "Demo",
+            Model: "Vehicle",
             Year: 2013,
-            EngineType: "3.0L",
-            Transmission: "Automatic"));
+            EngineType: "3.0 TDV6",
+            Transmission: "Automatic",
+            ServiceReminderActive: true));
     }
 
-    public Task<IReadOnlyList<ServiceCode>> ReadActiveServiceCodesAsync(CancellationToken cancellationToken = default)
+    public Task<IReadOnlyList<DiagnosticCode>> ReadFaultsAsync(CancellationToken cancellationToken = default)
     {
         EnsureConnected();
-        IReadOnlyList<ServiceCode> codes = new[]
-        {
-            new ServiceCode("Maintenance", "MAINT_001", "Regular Service Due", ServiceCodeType.Maintenance),
-            new ServiceCode("Inspection", "INSP_001", "Brake Inspection Due", ServiceCodeType.Inspection)
-        };
-        return Task.FromResult(codes);
+
+        IReadOnlyList<DiagnosticCode> faults =
+        [
+            new("Service", "MAINT_001", "Routine engine oil and filter service due.", DiagnosticSeverity.Advisory)
+        ];
+
+        return Task.FromResult(faults);
     }
 
-    public Task<IReadOnlyList<MaintenanceRecord>> ReadMaintenanceHistoryAsync(CancellationToken cancellationToken = default)
+    public Task<MaintenanceStatus> ReadMaintenanceStatusAsync(CancellationToken cancellationToken = default)
     {
         EnsureConnected();
-        IReadOnlyList<MaintenanceRecord> history = new[]
-        {
-            new MaintenanceRecord(MaintenanceType.OilChange, false, null, null),
-            new MaintenanceRecord(MaintenanceType.FilterReplacement, false, null, null),
-            new MaintenanceRecord(MaintenanceType.Inspection, false, null, null)
-        };
-        return Task.FromResult(history);
+
+        return Task.FromResult(new MaintenanceStatus(
+            OilLevel: OilLevelStatus.Normal,
+            OilFilter: ServiceEvidenceStatus.NotConfirmed,
+            ServiceWorkConfirmed: false,
+            LeakInspectionPassed: false,
+            WasteOilHandledSafely: false,
+            OldPartsRecycled: false));
     }
 
-    public Task<bool> ResetServiceCodesAsync(CancellationToken cancellationToken = default)
+    public Task<bool> ResetServiceReminderAsync(CancellationToken cancellationToken = default)
     {
         EnsureConnected();
-        throw new NotSupportedException("Demo adapter supports read-only operations. Use a real diagnostic adapter for service code reset.");
+        throw new NotSupportedException("Demo adapter supports inspection only. No service-reset write is sent.");
     }
 
     private void EnsureConnected()
     {
         if (!IsConnected)
-            throw new InvalidOperationException("Diagnostic adapter not connected. Call ConnectAsync first.");
+            throw new InvalidOperationException("Diagnostic adapter not connected. Connect before reading live data.");
     }
 }

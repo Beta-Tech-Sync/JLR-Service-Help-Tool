@@ -1,20 +1,34 @@
 namespace VehicleServiceTool.Models;
 
-public enum MaintenanceType
+public enum OilLevelStatus
 {
-    OilChange,
-    FilterReplacement,
-    Inspection,
-    BrakePads,
-    Rotation,
-    Other
+    Unknown,
+    Low,
+    Normal,
+    High
 }
 
-public sealed record MaintenanceRecord(
-    MaintenanceType Type,
-    bool Completed,
-    DateTime? CompletedDate,
-    string? Notes)
+public enum ServiceEvidenceStatus
 {
-    public bool IsConfirmed => Completed && CompletedDate.HasValue;
+    Unknown,
+    NotConfirmed,
+    Confirmed
+}
+
+public sealed record MaintenanceStatus(
+    OilLevelStatus OilLevel,
+    ServiceEvidenceStatus OilFilter,
+    bool ServiceWorkConfirmed,
+    bool LeakInspectionPassed,
+    bool WasteOilHandledSafely,
+    bool OldPartsRecycled)
+{
+    public bool HasSafetyEvidence =>
+        OilLevel == OilLevelStatus.Normal &&
+        OilFilter == ServiceEvidenceStatus.Confirmed &&
+        LeakInspectionPassed;
+
+    public bool HasEnvironmentalEvidence => WasteOilHandledSafely;
+
+    public bool IsResetReady => HasSafetyEvidence && ServiceWorkConfirmed && HasEnvironmentalEvidence;
 }

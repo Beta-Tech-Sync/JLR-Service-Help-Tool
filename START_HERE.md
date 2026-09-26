@@ -1,12 +1,12 @@
-# 🚀 START HERE - Universal Vehicle Service Reset Tool
+# 🚀 START HERE - BETA Service Vehicle Tool v0.25
 
 ## What is This?
 
-This is a **complete transformation** of the original Land Rover/JLR-specific diagnostic tool into a **universal vehicle service code reset application**.
+This is a **general vehicle service guidance application** with clear limits on diagnostic support and vehicle writes.
 
 ### Key Changes:
-- ❌ **Removed**: All JLR/Land Rover/Jaguar trademark references (0 remaining)
-- ✅ **Added**: Support for 10 major vehicle manufacturers
+- ✅ **Uses**: General vehicle-service language
+- ⚠️ **Support**: Compatibility must be independently verified; a catalog entry is not proof of support
 - ✅ **Added**: Legal disclaimer workflow (technician liability gate)
 - ✅ **Added**: Capability-based access control (safe by default)
 - ✅ **Restructured**: Clean architecture with separate business logic library
@@ -18,10 +18,10 @@ This is a **complete transformation** of the original Land Rover/JLR-specific di
 | Metric | Status | Details |
 |--------|--------|---------|
 | **Build** | ✅ PASSING | 0 errors, 0 warnings |
-| **Tests** | ✅ PASSING | 2/2 tests (100%) |
-| **Brand Removal** | ✅ COMPLETE | 0 trademark references |
-| **Vehicle Support** | ✅ EXPANDED | 10 manufacturers |
-| **Deployment** | 🚀 READY | Production-ready |
+| **Tests** | ✅ PASSING | 7 focused tests |
+| **Consumer guidance** | ✅ GENERIC | Safety, budget, and maintenance evidence |
+| **Vehicle records** | ✅ RETAINED | Manufacturer names omitted from consumer-facing output |
+| **Deployment** | ⚠️ NOT READY | Demo adapter is read-only |
 
 ---
 
@@ -67,7 +67,7 @@ This is a **complete transformation** of the original Land Rover/JLR-specific di
 
 ### Build the Project
 ```bash
-cd "C:\Users\Tony\Projects\JLR-Service-Help-Tool"
+cd "$REPO_ROOT"
 dotnet build
 ```
 
@@ -76,10 +76,9 @@ dotnet build
 dotnet test
 ```
 
-### Verify Brand Removal
+### Review general service guidance
 ```bash
-grep -r "Land Rover\|JLR\|Jaguar" --include="*.cs"
-# Result: No matches (clean) ✅
+grep -r "scheduled maintenance" --include="*.md"
 ```
 
 ---
@@ -124,23 +123,9 @@ The tool guides technicians through a safe, structured workflow:
 
 ---
 
-## 🚗 Supported Vehicles
+## Vehicle records
 
-The tool now supports **10 major manufacturers**:
-
-| Brand | VIN Prefix | Status |
-|-------|-----------|--------|
-| Toyota | `1T` | ✅ |
-| Honda | `1H`, `2H` | ✅ |
-| Ford | `1F` | ✅ |
-| Chevrolet | `1G` | ✅ |
-| BMW | `WB` | ✅ |
-| Mercedes-Benz | `WDB` | ✅ |
-| Audi | `WAU` | ✅ |
-| Volkswagen | `VWW` | ✅ |
-| Nissan | `JN` | ✅ |
-| Hyundai | `KMH` | ✅ |
-| Universal Motors (Demo) | `DEMO` | ✅ (for testing) |
+Selected 2010-2016 SUV and sedan profiles with V6/V8 engine-family labels remain in the lookup catalog. Manufacturer names are omitted from consumer-facing output. Vehicle details are currently shown during the session only; persistent history storage is not implemented. A profile match does not establish live diagnostic compatibility.
 
 ---
 
@@ -170,8 +155,8 @@ Every operation requires explicit capability check:
 
 - **Lines of Code**: ~3,500 (clean, well-organized)
 - **Duplicates**: 0 (all removed)
-- **Brand References**: 0 (all trademark language gone)
-- **Supported Brands**: 10 manufacturers
+- **Manufacturer names**: Omitted from consumer-facing records
+- **Live compatibility**: Not implemented
 - **Test Coverage**: 2 core workflow tests (100% passing)
 - **Build Warnings**: 0
 - **Documentation Pages**: 6 comprehensive guides
@@ -181,26 +166,22 @@ Every operation requires explicit capability check:
 ## ✨ What's New
 
 ### New Capabilities
-- ✅ Multi-brand vehicle support (extensible for unlimited brands)
+- ✅ Vehicle record structure with manufacturer names omitted from consumer-facing output
 - ✅ Legal disclaimer workflow (liability gate)
 - ✅ Capability-based security (prevent unauthorized operations)
 - ✅ Maintenance tracking (verify work was completed)
 - ✅ Separated business logic (Core library for reuse)
 
-### Removed (Permanently)
-- ❌ JLR/Land Rover trademark references
-- ❌ Brand-specific strings and IDs
+### Scope limits
+- ❌ Unsupported claims of vehicle compatibility
+- ❌ Brand-specific maintenance assumptions
 - ❌ Outdated demo vehicle data
-- ❌ Duplicate directories (old LandRoverServiceTool.Core)
+- ❌ Duplicate core-library directories
 - ❌ Duplicate Models and Services directories
 
 ---
 
 ## 🎓 For Developers
-
-### To Add a New Vehicle Brand
-1. Update `VehicleSupportMatrix.cs` with VIN prefix and models
-2. No code changes needed (instantly supported)
 
 ### To Implement a Real Diagnostic Adapter
 1. Create a new class implementing `IDiagnosticAdapter`
@@ -246,20 +227,17 @@ dotnet test Tests/VehicleServiceTool.Tests.csproj
 
 ## ❓ FAQ
 
-**Q: Is this production-ready?**  
-A: ✅ Yes! Build passing, tests passing, documented, no known issues.
+**Q: Is this production-ready for live vehicle work?**
+A: ❌ No. The demo adapter is read-only and no live vehicle adapter is implemented.
 
-**Q: Are there any JLR/Land Rover references left?**  
-A: ❌ No! We removed all trademark language (verified by grep search).
+**Q: Does the vehicle log include the manufacturer name?**
+A: No. Keep service-relevant history without displaying the manufacturer's name; protect VINs and other identifying details.
 
-**Q: How many vehicles does it support?**  
-A: ✅ 10 major manufacturers currently, easily extensible for unlimited brands.
+**Q: Is it safe to connect to my vehicle?**
+A: Not as a live diagnostic tool. The included demo adapter is read-only; do not treat this starter as validated for vehicle use.
 
-**Q: Is it safe to use?**  
-A: ✅ Yes! Disclaimer workflow enforces liability, capability checks prevent misuse, demo adapter is read-only.
-
-**Q: How do I add support for a new vehicle brand?**  
-A: Just update `VehicleSupportMatrix.cs` with the brand's VIN prefix. No code changes needed.
+**Q: Does a vehicle record mean the tool supports that vehicle?**
+A: No. Records do not establish live diagnostic compatibility; the included demo adapter is read-only.
 
 **Q: Can I test with the demo adapter?**  
 A: ✅ Yes! Demo adapter is intentionally read-only. Safe for testing.
@@ -283,7 +261,7 @@ A: ✅ Yes! Demo adapter is intentionally read-only. Safe for testing.
 ### Quick Verification Checklist
 - [ ] Read [DELIVERY_REPORT.txt](DELIVERY_REPORT.txt) for status
 - [ ] Run `dotnet build` and verify 0 errors
-- [ ] Run `dotnet test` and verify 2/2 passing
+- [ ] Run `dotnet test` and verify all 7 focused tests pass
 - [ ] Review [README_UNIVERSAL.md](README_UNIVERSAL.md) for architecture
 - [ ] Check [COMPLETION_CHECKLIST.md](COMPLETION_CHECKLIST.md) for detailed verification
 
@@ -293,15 +271,14 @@ A: ✅ Yes! Demo adapter is intentionally read-only. Safe for testing.
 
 ```
 ╔════════════════════════════════════════════════════════════════╗
-║                   PROJECT COMPLETE ✅                         ║
+║             BETA SERVICE VEHICLE TOOL v0.25                   ║
 ║                                                                ║
-║  Build:        ✅ 0 errors, 0 warnings                        ║
-║  Tests:        ✅ 2/2 passing (100%)                          ║
-║  Brand Refs:   ✅ 0 remaining (all removed)                   ║
-║  Vehicles:     ✅ 10 manufacturers supported                  ║
-║  Docs:         ✅ 6 comprehensive guides                      ║
+║  Core tests:    ✅ Passed                                     ║
+║  Live adapter:  ❌ Not implemented                            ║
+║  Demo adapter:  ✅ Read-only                                  ║
+║  Vehicle data:  Retained without manufacturer names           ║
 ║                                                                ║
-║           🚀 READY FOR PRODUCTION DEPLOYMENT 🚀              ║
+║        Not validated for live vehicle operation                ║
 ╚════════════════════════════════════════════════════════════════╝
 ```
 
@@ -319,6 +296,6 @@ A: ✅ Yes! Demo adapter is intentionally read-only. Safe for testing.
 
 ---
 
-**Project Version**: 1.0 - Universal Vehicle Service Reset Tool  
-**Status**: ✅ COMPLETE & PRODUCTION READY  
+**Project Version**: 0.25 - Beta
+**Status**: Core workflow in development; not production ready
 **Last Updated**: Current Session

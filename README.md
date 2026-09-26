@@ -1,25 +1,25 @@
-# Beta Service Tool
+# BETA Service Vehicle Tool v0.25
 
-A consumer-friendly Android and Windows starter for supported Jaguar and Land Rover vehicles, including the 2013 Land Rover Discovery 4 3.0 V6 diesel.
+A consumer-focused Android and Windows starter for general vehicle service guidance.
 
 ## Current status
 
-This first slice includes the MAUI UI, a layered diagnostic adapter contract, generic vehicle identity, a safe demo adapter, vehicle/fault read workflow, and a guarded service-reset workflow. The reset gate requires a normal oil-level reading, confirmation that the oil filter was replaced, and user confirmation that the service is complete. The demo adapter deliberately reports sensor values as unknown and service reset as unsupported; no ECU write is sent.
+This first slice includes the MAUI UI, a layered diagnostic adapter contract, generic vehicle identity, a safe demo adapter, vehicle/fault read workflow, and a guarded service-reset workflow. The reset gate now follows a consumer-first checklist: inspect the vehicle, confirm oil-filter replacement, pass a leak inspection, record safe waste-oil handling, and only then unlock the reset. The app also adds guidance for safety, budget protection, and greenhouse-gas reduction so the operator can see why the reset is still locked and how disciplined maintenance can keep a current vehicle reliable long enough to save for a future upgrade. The demo adapter remains read-only and never sends an ECU write.
 
-The app includes a local catalog seed for common Jaguar and Land Rover model lines. After the adapter reads the VIN and vehicle identity, the app automatically matches the vehicle without manual model selection. The catalog is a model-lookup aid, not proof of diagnostic support: "all models" requires verified protocol coverage per model year, engine, market, control module, and adapter. Unknown matches and unsupported capabilities remain unavailable.
+The app includes selected 2010-2016 V6/V8 lookup profiles across SUV and sedan vehicle types. A profile match is only a lookup aid, not proof of diagnostic support: any service operation requires verified protocol coverage for the model year, engine, market, control module, and adapter. Manufacturer names are omitted from consumer-facing vehicle records. Vehicle details are currently shown during the session only; persistent history storage is not implemented.
 
-The oil-level sensor can be read from the vehicle once the JLR adapter is implemented. An oil filter is generally not an electronically sensed component, so the app treats filter replacement as a deliberate maintenance confirmation rather than inventing a sensor reading. Unknown or contradictory readings must block reset.
+Oil-level data may be read from a vehicle once a compatible adapter is implemented. An oil filter is generally not an electronically sensed component, so the app treats filter replacement as a deliberate maintenance confirmation rather than inventing a sensor reading. Unknown or contradictory readings must block reset. The audit-ready summary in the UI is meant to support maintenance checklist evidence without enabling unrelated or unsafe write operations.
 
 ## Prerequisites
 
 - Windows 10/11
 - Visual Studio 2022 with the .NET MAUI workload, or the matching .NET SDK and MAUI workloads
 - Android SDK/emulator for Android builds
-- A tested JLR-capable BLE or USB adapter for real vehicle work
+- A tested, vehicle-compatible BLE or USB adapter; this starter currently uses a read-only demo adapter
 
 ## Run
 
-Open `LandRoverServiceTool.csproj` in Visual Studio and choose either an Android emulator/device or a Windows target. Build before connecting to a vehicle.
+Open `VehicleServiceTool.csproj` in Visual Studio and choose either an Android emulator/device or a Windows target. The current app uses a non-writing demo adapter and is not ready for live vehicle operation.
 
 ## Architecture
 
@@ -27,9 +27,10 @@ Open `LandRoverServiceTool.csproj` in Visual Studio and choose either an Android
 - `Models/`: generic vehicle identity, maintenance, and diagnostic data
 - `Services/IDiagnosticAdapter.cs`: hardware/protocol boundary
 - `Services/DemoDiagnosticAdapter.cs`: non-writing demo implementation
-- `Services/ServiceWorkflow.cs`: safety gate for service-reset writes
+- `Services/ServiceWorkflow.cs`: inspect -> confirm -> execute -> verify workflow plus consumer guidance
 - `Models/DiagnosticCapabilities.cs`: per-adapter feature declarations
-- `Models/MaintenanceStatus.cs`: oil-level, oil-filter, and service-completion safety state
+- `Models/MaintenanceStatus.cs`: oil-level, oil-filter, leak-inspection, and waste-handling safety state
+- `Models/ServiceInsightReport.cs`: safety, budget, greenhouse-gas, and audit-summary guidance
 - `Models/VehicleCatalogEntry.cs` and `Services/VehicleCatalog.cs`: automatic model matching
 
-A real adapter implementation must be added behind `IDiagnosticAdapter`. It should identify Jaguar or Land Rover vehicles from the VIN, validate model/module compatibility, and explicitly report supported operations before any write. The reset path now requires both a catalog match and adapter capability. Do not add immobilizer operations, arbitrary ECU coding, or forced DPF procedures to the consumer workflow.
+A real adapter implementation would require independent compatibility validation, verified support for each operation, and explicit capability checks before any write. The reset path requires both a catalog match and adapter capability. Keep the consumer workflow limited to safe service information and scheduled maintenance; do not add immobilizer operations, arbitrary ECU coding, or forced DPF procedures.
