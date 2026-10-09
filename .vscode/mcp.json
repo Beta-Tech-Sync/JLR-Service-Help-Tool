@@ -1,14 +1,3 @@
 {
-  "servers": {
-    "appdna-extension": {
-      "type": "stdio",
-      "command": "node",
-      "args": [
-        "c:\\Users\\Tony\\.vscode\\extensions\\derivative-programming.appdna-1.0.25\\dist\\mcp\\server.js"
-      ],
-      "env": {
-        "NODE_PATH": "c:\\Users\\Tony\\.vscode\\extensions\\derivative-programming.appdna-1.0.25\\node_modules"
-      }
-    }
-  }
+	"servers": {}
 }
