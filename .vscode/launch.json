@@ -2,6 +2,17 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "type": "java",
+            "request": "attach",
+            "name": "Attach by Process ID",
+            "processId": "${command:PickJavaProcess}"
+        },
+        {
+            "name": ".NET Core Attach",
+            "type": "coreclr",
+            "request": "attach"
+        },
+        {
             "type": "node",
             "request": "attach",
             "name": "Containers: Attach to Node",
