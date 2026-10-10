@@ -19,5 +19,8 @@
     "files.autoSave": "onWindowChange",
     "files.exclude": {
         "": true
-    }
+    },
+    "search.useGlobalIgnoreFiles": true,
+    "search.useIgnoreFiles": true,
+    "search.useParentIgnoreFiles": true
 }
