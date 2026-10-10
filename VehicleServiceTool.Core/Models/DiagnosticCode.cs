@@ -1,17 +1,15 @@
 namespace VehicleServiceTool.Models;
 
-public sealed record ServiceCode(
+public enum DiagnosticSeverity
+{
+    Information,
+    Advisory,
+    Warning,
+    Critical
+}
+
+public sealed record DiagnosticCode(
     string System,
     string Code,
     string Description,
-    ServiceCodeType CodeType)
-{
-}
-
-public enum ServiceCodeType
-{
-    Maintenance,
-    Inspection,
-    Diagnostic,
-    Other
-}
+    DiagnosticSeverity Severity);

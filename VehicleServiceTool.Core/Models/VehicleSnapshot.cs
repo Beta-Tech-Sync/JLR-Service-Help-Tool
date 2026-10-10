@@ -6,13 +6,17 @@ public sealed record VehicleIdentity(
     string Model,
     int? Year,
     string? EngineType,
-    string? Transmission)
+    string? Transmission,
+    bool ServiceReminderActive = true)
 {
+    public string Vin => VIN;
+
+    public string Description => DisplayName;
+
     public string DisplayName => string.Join(" ", new[]
     {
-        Make,
         Model,
         Year?.ToString(),
         EngineType
-    }.Where(v => !string.IsNullOrWhiteSpace(v)));
+    }.Where(value => !string.IsNullOrWhiteSpace(value)));
 }

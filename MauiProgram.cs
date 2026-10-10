@@ -15,15 +15,17 @@ public static class MauiProgram : MauiProgramBase
 #pragma warning disable CA1416 // Validate platform compatibility
         var builder = MauiApp.CreateBuilder();
 #pragma warning restore CA1416 // Validate platform compatibility
-        MauiAppBuilder mauiAppBuilder = builder
+        builder
             .UseMauiApp<App>()
             .ConfigureFonts(fonts =>
             {
                 // Add custom fonts here, if any.
             });
 
-        // Register services here if needed, for example:
-        // builder.Services.AddSingleton<Services.IDiagnosticAdapter, Services.DemoDiagnosticAdapter>();
+        builder.Services.AddSingleton<Services.IDiagnosticAdapter, Services.DemoDiagnosticAdapter>();
+        builder.Services.AddSingleton<Services.ServiceWorkflow>();
+        builder.Services.AddSingleton<Services.VehicleCatalog>();
+        builder.Services.AddTransient<Views.MainPage>();
 
         return builder.Build();
     }

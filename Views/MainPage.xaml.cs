@@ -1,4 +1,4 @@
-using System.Runtime.CompilerServices;
+using Microsoft.Extensions.DependencyInjection;
 using VehicleServiceTool.Models;
 using VehicleServiceTool.Services;
 
@@ -11,7 +11,10 @@ public partial class MainPage : ContentPage
     private MaintenanceStatus? maintenance;
     private bool vehicleCatalogMatch;
 
-    protected override bool IsEnabledCore => base.IsEnabledCore;
+    public MainPage()
+        : this(ResolveRequiredService<ServiceWorkflow>(), ResolveRequiredService<VehicleCatalog>())
+    {
+    }
 
     public MainPage(ServiceWorkflow workflow, VehicleCatalog catalog)
     {
@@ -25,230 +28,143 @@ public partial class MainPage : ContentPage
         try
         {
             await workflow.ConnectAsync();
-            StatusLabel.Text = "Demo adapter connected";
+            StatusLabel.Text = "Adapter connected. Inspect the vehicle before confirming any work.";
             ReadButton.IsEnabled = true;
-            ServiceConfirmedCheckBox.IsEnabled = true;
         }
         catch (Exception exception)
         {
-            await DisplayAlertAsync("Connection failed", exception.Message, "OK");
+            await DisplayAlert("Connection failed", exception.Message, "OK");
         }
     }
 
     private async void OnReadClicked(object sender, EventArgs e)
     {
-        var vehicle = await workflow.ReadVehicleAsync();
-        var faults = await workflow.ReadFaultsAsync();
-        maintenance = await workflow.ReadMaintenanceAsync();
-        VehicleLabel.Text = vehicle.Description;
-        VinLabel.Text = vehicle.Vin;
-        ReminderLabel.Text = vehicle.ServiceReminderActive ? "Active" : "Clear";
-        var catalogMatch = catalog.Find(vehicle);
-        vehicleCatalogMatch = catalogMatch is not null;
-        CatalogLabel.Text = catalogMatch is null
-            ? "Vehicle catalog match: not found; write operations remain unavailable."
-            : $"Vehicle catalog match: {catalogMatch.Brand} {catalogMatch.Model} ({catalogMatch.FirstModelYear}-{catalogMatch.LastModelYear})";
-        OilLevelLabel.Text = maintenance.OilLevel.ToString();
-        OilFilterLabel.Text = maintenance.OilFilter.ToString();
-        UpdateResetState();
-        StatusLabel.Text = faults.Count == 0 ? "No faults reported" : $"{faults.Count} fault(s) reported";
+        try
+        {
+            var vehicle = await workflow.ReadVehicleAsync();
+            var faults = await workflow.ReadFaultsAsync();
+            maintenance = await workflow.ReadMaintenanceAsync();
+
+            VehicleLabel.Text = vehicle.Description;
+            VinLabel.Text = vehicle.Vin;
+            ReminderLabel.Text = vehicle.ServiceReminderActive ? "Active" : "Clear";
+
+            var catalogMatch = catalog.Find(vehicle);
+            vehicleCatalogMatch = catalogMatch is not null;
+            CatalogLabel.Text = catalogMatch is null
+                ? "Vehicle catalog match: not found; write operations remain unavailable."
+                : $"Vehicle catalog profile matched ({catalogMatch.FirstModelYear}-{catalogMatch.LastModelYear}); this does not confirm live diagnostic support.";
+
+            OilLevelLabel.Text = maintenance.OilLevel.ToString();
+            SetChecklistState(maintenance);
+            RefreshInsight();
+
+            StatusLabel.Text = faults.Count == 0
+                ? "No active service codes reported."
+                : $"{faults.Count} service or advisory code(s) reported.";
+        }
+        catch (Exception exception) when (exception is InvalidOperationException or NotSupportedException)
+        {
+            await DisplayAlert("Inspection failed", exception.Message, "OK");
+        }
     }
 
     private void OnServiceConfirmedChanged(object sender, CheckedChangedEventArgs e)
     {
-        if (maintenance is not null)
-            maintenance = maintenance with { ServiceWorkConfirmed = e.Value };
-        UpdateResetState();
+        UpdateChecklistState();
     }
 
-    private void UpdateResetState()
+    private void OnChecklistChanged(object sender, CheckedChangedEventArgs e)
     {
-        ResetButton.IsEnabled = workflow.Adapter.Capabilities.ResetServiceReminder &&
-                    vehicleCatalogMatch &&
-                    maintenance?.IsResetReady == true;
-        SafetyLabel.Text = ResetButton.IsEnabled
-            ? "Maintenance checks passed. Review once more before resetting."
-            : "Reset stays locked until oil level is normal, the filter is replaced, and service is confirmed.";
+        UpdateChecklistState();
     }
 
     private async void OnResetClicked(object sender, EventArgs e)
     {
-        var confirmed = await DisplayAlertAsync("Confirm service reset", "Only reset after the service has actually been completed.", "Reset", "Cancel");
+        if (maintenance is null)
+            return;
+
+        var confirmed = await DisplayAlert(
+            "Confirm service reset",
+            "Only reset after the service has actually been completed and verified.",
+            "Reset",
+            "Cancel");
+
         if (!confirmed)
             return;
 
         try
         {
-            await workflow.ResetServiceReminderAsync(maintenance!, vehicleCatalogMatch);
-            await DisplayAlertAsync("Complete", "The service reminder was reset.", "OK");
+            await workflow.ResetServiceReminderAsync(maintenance, vehicleCatalogMatch);
+            await DisplayAlert("Complete", "The service reminder was reset.", "OK");
         }
-        catch (NotSupportedException exception)
+        catch (Exception exception) when (exception is NotSupportedException or InvalidOperationException)
         {
-            await DisplayAlertAsync("Adapter not supported", exception.Message, "OK");
+            await DisplayAlert("Reset blocked", exception.Message, "OK");
         }
-        catch (InvalidOperationException exception)
+    }
+
+    private void SetChecklistState(MaintenanceStatus status)
+    {
+        OilLevelLabel.Text = status.OilLevel.ToString();
+        OilFilterLabel.Text = status.OilFilter.ToString();
+
+        OilFilterConfirmedCheckBox.IsEnabled = true;
+        LeakInspectionCheckBox.IsEnabled = true;
+        WasteOilCheckBox.IsEnabled = true;
+        RecyclingCheckBox.IsEnabled = true;
+        ServiceConfirmedCheckBox.IsEnabled = true;
+
+        OilFilterConfirmedCheckBox.IsChecked = status.OilFilter == ServiceEvidenceStatus.Confirmed;
+        LeakInspectionCheckBox.IsChecked = status.LeakInspectionPassed;
+        WasteOilCheckBox.IsChecked = status.WasteOilHandledSafely;
+        RecyclingCheckBox.IsChecked = status.OldPartsRecycled;
+        ServiceConfirmedCheckBox.IsChecked = status.ServiceWorkConfirmed;
+    }
+
+    private void UpdateChecklistState()
+    {
+        if (maintenance is null)
+            return;
+
+        maintenance = maintenance with
         {
-            await DisplayAlertAsync("Reset blocked", exception.Message, "OK");
+            OilFilter = OilFilterConfirmedCheckBox.IsChecked
+                ? ServiceEvidenceStatus.Confirmed
+                : ServiceEvidenceStatus.NotConfirmed,
+            LeakInspectionPassed = LeakInspectionCheckBox.IsChecked,
+            WasteOilHandledSafely = WasteOilCheckBox.IsChecked,
+            OldPartsRecycled = RecyclingCheckBox.IsChecked,
+            ServiceWorkConfirmed = ServiceConfirmedCheckBox.IsChecked
+        };
+
+        OilFilterLabel.Text = maintenance.OilFilter.ToString();
+        RefreshInsight();
+    }
+
+    private void RefreshInsight()
+    {
+        if (maintenance is null)
+        {
+            ResetButton.IsEnabled = false;
+            return;
         }
+
+        var insight = workflow.BuildServiceInsight(maintenance, vehicleCatalogMatch);
+        SafetyLabel.Text = insight.SafetySummary;
+        BudgetLabel.Text = insight.BudgetSummary;
+        EnvironmentalLabel.Text = insight.EnvironmentalSummary;
+        AuditLabel.Text = insight.AuditSummary;
+        RecommendationLabel.Text = insight.RecommendedAction;
+        ResetButton.IsEnabled = insight.ResetRecommended;
     }
 
-    public override bool Equals(object? obj)
+    private static T ResolveRequiredService<T>() where T : notnull
     {
-        return base.Equals(obj);
-    }
+        var services = IPlatformApplication.Current?.Services;
+        if (services is null)
+            throw new InvalidOperationException("Application services are not available.");
 
-    public override int GetHashCode()
-    {
-        return base.GetHashCode();
-    }
-
-    public override string? ToString()
-    {
-        return base.ToString();
-    }
-
-    protected override void OnPropertyChanging([CallerMemberName] string propertyName = null)
-    {
-        base.OnPropertyChanging(propertyName);
-    }
-
-    protected override void OnPropertyChanged([CallerMemberName] string propertyName = null)
-    {
-        base.OnPropertyChanged(propertyName);
-    }
-
-    protected override void OnParentChanging(ParentChangingEventArgs args)
-    {
-        base.OnParentChanging(args);
-    }
-
-    protected override void OnParentChanged()
-    {
-        base.OnParentChanged();
-    }
-
-    protected override void OnHandlerChanging(HandlerChangingEventArgs args)
-    {
-        base.OnHandlerChanging(args);
-    }
-
-    protected override void OnHandlerChanged()
-    {
-        base.OnHandlerChanged();
-    }
-
-    public override SizeRequest Measure(double widthConstraint, double heightConstraint, MeasureFlags flags = MeasureFlags.None)
-    {
-        return base.Measure(widthConstraint, heightConstraint, flags);
-    }
-
-    protected override void InvalidateMeasure()
-    {
-        base.InvalidateMeasure();
-    }
-
-    protected override void OnChildAdded(Element child)
-    {
-        base.OnChildAdded(child);
-    }
-
-    protected override SizeRequest OnMeasure(double widthConstraint, double heightConstraint)
-    {
-        return base.OnMeasure(widthConstraint, heightConstraint);
-    }
-
-    protected override void ChangeVisualState()
-    {
-        base.ChangeVisualState();
-    }
-
-    protected override void OnAppearing()
-    {
-        base.OnAppearing();
-    }
-
-    protected override bool OnBackButtonPressed()
-    {
-        return base.OnBackButtonPressed();
-    }
-
-    protected override void OnChildMeasureInvalidated(object sender, EventArgs e)
-    {
-        base.OnChildMeasureInvalidated(sender, e);
-    }
-
-    protected override void OnDisappearing()
-    {
-        base.OnDisappearing();
-    }
-
-    protected override void OnParentSet()
-    {
-        base.OnParentSet();
-    }
-
-    protected override void OnSizeAllocated(double width, double height)
-    {
-        base.OnSizeAllocated(width, height);
-    }
-
-    protected override void OnNavigatedTo(NavigatedToEventArgs args)
-    {
-        base.OnNavigatedTo(args);
-    }
-
-    protected override void OnNavigatingFrom(NavigatingFromEventArgs args)
-    {
-        base.OnNavigatingFrom(args);
-    }
-
-    protected override void OnNavigatedFrom(NavigatedFromEventArgs args)
-    {
-        base.OnNavigatedFrom(args);
-    }
-
-    public override Window GetParentWindow()
-    {
-        return base.GetParentWindow();
-    }
-
-    protected override LayoutConstraint ComputeConstraintForView(View view)
-    {
-        return base.ComputeConstraintForView(view);
-    }
-
-    protected override void OnApplyTemplate()
-    {
-        base.OnApplyTemplate();
-    }
-
-    protected override void OnChildRemoved(Element child, int oldLogicalIndex)
-    {
-        base.OnChildRemoved(child, oldLogicalIndex);
-    }
-
-    protected override void OnBindingContextChanged()
-    {
-        base.OnBindingContextChanged();
-    }
-
-    protected override Size MeasureOverride(double widthConstraint, double heightConstraint)
-    {
-        return base.MeasureOverride(widthConstraint, heightConstraint);
-    }
-
-    protected override void LayoutChildren(double x, double y, double width, double height)
-    {
-        base.LayoutChildren(x, y, width, height);
-    }
-
-    protected override Size ArrangeOverride(Rect bounds)
-    {
-        return base.ArrangeOverride(bounds);
-    }
-
-    protected override void InvalidateMeasureOverride()
-    {
-        base.InvalidateMeasureOverride();
+        return services.GetRequiredService<T>();
     }
 }

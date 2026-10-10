@@ -6,7 +6,7 @@
     <UseMaui>true</UseMaui>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <ApplicationTitle>Universal Vehicle Service Tool</ApplicationTitle>
+    <ApplicationTitle>BETA Service Vehicle Tool v0.25</ApplicationTitle>
     <ApplicationId>com.example.vehicle.service.tool</ApplicationId>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>

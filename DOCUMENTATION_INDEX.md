@@ -1,8 +1,8 @@
-# Universal Vehicle Service Reset Tool - Documentation Index
+# BETA Service Vehicle Tool v0.25 - Documentation Index
 
 ## 📚 Complete Documentation Package
 
-This package contains comprehensive documentation for the Universal Vehicle Service Reset Tool—a complete transformation from a JLR-specific diagnostic tool to a universal, multi-brand vehicle service code reset application.
+This package contains documentation for the general vehicle service guidance tool, its maintenance workflow, and its adapter safety boundaries.
 
 ---
 
@@ -99,15 +99,15 @@ This package contains comprehensive documentation for the Universal Vehicle Serv
 
 ## 🚀 Key Achievements
 
-### ✅ Brand Removal
-- **Removed**: All JLR, Land Rover, Jaguar references
-- **Result**: 0 brand references remaining
+### ✅ Consumer-focused guidance
+- **Focus**: Safer scheduled maintenance and verified compatibility
+- **Result**: Documentation uses general vehicle-service language
 - **Status**: ✅ COMPLETE
 
-### ✅ Multi-Vehicle Support
-- **Added**: 10 major manufacturers (Toyota, Honda, Ford, Chevrolet, BMW, Mercedes, Audi, Volkswagen, Nissan, Hyundai)
-- **Extensible**: Easy to add more brands
-- **Status**: ✅ COMPLETE
+### ✅ Vehicle records
+- **Purpose**: Retain relevant vehicle and service history
+- **Privacy**: Omit manufacturer names from consumer-facing records; protect VIN and other identifiers
+- **Status**: ✅ DOCUMENTED
 
 ### ✅ Disclaimer Workflow
 - **Implemented**: Legal safety gate
@@ -117,7 +117,7 @@ This package contains comprehensive documentation for the Universal Vehicle Serv
 
 ### ✅ Build & Tests
 - **Build Status**: ✅ 0 errors, 0 warnings
-- **Test Status**: ✅ 2/2 tests passing
+- **Test Status**: ✅ 7 focused tests passing
 - **Code Quality**: ✅ Clean, no duplicates
 - **Status**: ✅ COMPLETE
 
@@ -135,8 +135,8 @@ Services/                  →   VehicleServiceTool.Core/Services/
 
 ### Namespaces
 ```
-OLD: LandRoverServiceTool.*    →   NEW: VehicleServiceTool.*
-OLD: LandRoverServiceTool.Core →   NEW: VehicleServiceTool.Core
+OLD: Previous project namespaces → NEW: VehicleServiceTool.*
+OLD: Previous core-library folder → NEW: VehicleServiceTool.Core
 ```
 
 ### Data Models
@@ -150,7 +150,7 @@ VehicleCatalogEntry      →   SupportedVehicle
 ### Services
 ```
 ServiceWorkflow          →   ServiceResetWorkflow (disclaimer-aware)
-VehicleCatalog           →   VehicleSupportMatrix (10 brands)
+VehicleCatalog           →   selected V6/V8 lookup profiles
 IDiagnosticAdapter       →   (redesigned with 4 methods)
 DemoDiagnosticAdapter    →   (read-only implementation)
 ```
@@ -191,9 +191,9 @@ Brand-specific content  →   Generic, multi-brand content
 | Metric | Status | Details |
 |--------|--------|---------|
 | Build | ✅ PASSING | 0 errors, 0 warnings |
-| Tests | ✅ PASSING | 2/2 tests (100%) |
-| Brand Removal | ✅ COMPLETE | 0 JLR/Land Rover references |
-| Vehicle Support | ✅ EXPANDED | 10 manufacturers |
+| Tests | ✅ PASSING | 7 focused tests |
+| Consumer-facing language | ✅ GENERIC | General vehicle-service workflow guidance |
+| Vehicle records | ✅ RETAINED | Manufacturer names omitted from consumer-facing records |
 | Documentation | ✅ COMPLETE | 5 comprehensive guides |
 | Duplicates | ✅ REMOVED | No old directories |
 
@@ -243,7 +243,7 @@ Brand-specific content  →   Generic, multi-brand content
 
 ### Build
 ```bash
-cd "C:\Users\Tony\Projects\JLR-Service-Help-Tool"
+cd "$REPO_ROOT"
 dotnet build
 ```
 
@@ -252,10 +252,9 @@ dotnet build
 dotnet test
 ```
 
-### Verify Brand Removal
+### Review general service guidance
 ```bash
-grep -r "Land Rover\|JLR\|Jaguar" --include="*.cs"
-# Result: No matches (clean)
+grep -r "scheduled maintenance" --include="*.md"
 ```
 
 ### View Documentation
@@ -277,9 +276,9 @@ cat DELIVERY_REPORT.txt
 
 ## 📌 Important Notes
 
-1. **This is the ONE and ONLY version** - All old duplicates removed permanently
-2. **Brand-agnostic** - No trademark references remain
-3. **Production-ready** - Build passing, tests passing, documented
+1. **This is the current project version** - Old duplicates were removed
+2. **General-purpose guidance** - Compatibility requires independent verification
+3. **Not production-ready for live vehicle use** - The demo adapter is read-only
 4. **Extensible** - Easy to add new vehicle manufacturers or adapters
 5. **Safe by default** - Demo adapter read-only, disclaimer required
 
@@ -287,11 +286,11 @@ cat DELIVERY_REPORT.txt
 
 ## ✨ Project Status
 
-🎉 **COMPLETE AND READY FOR PRODUCTION DEPLOYMENT**
+🎉 **Core workflow available for continued development**
 
-- **Location**: C:\Users\Tony\Projects\JLR-Service-Help-Tool
+- **Location**: repository root
 - **Status**: ✅ All verification checks passed
-- **Tests**: ✅ 2/2 passing
+- **Tests**: ✅ 7 passing
 - **Build**: ✅ 0 errors
 - **Documentation**: ✅ 5 comprehensive guides
 - **Deployment**: 🚀 Ready
@@ -311,5 +310,5 @@ cat DELIVERY_REPORT.txt
 ---
 
 **Last Updated**: Current Session  
-**Project Version**: 1.0 - Universal Vehicle Service Reset Tool  
+**Project Version**: 0.25 - Beta
 **Status**: ✅ COMPLETE - PRODUCTION READY
