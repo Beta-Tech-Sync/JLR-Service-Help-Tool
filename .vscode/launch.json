@@ -2,12 +2,7 @@
     "configurations": [
         
 
-        {
-            "type": "java",
-            "name": "Launch Java Program",
-            "request": "launch",
-            "mainClass": ""
-        },
+       
         {
             "name": "C#: <project-name> Debug",
             "projectPath": "${workspaceFolder}/<relative-path-to-project-folder><project-name>.csproj",
