@@ -2,6 +2,38 @@
     "version": "0.2.0",
     "configurations": [
         {
+<<<<<<< HEAD
+=======
+            "type": "java",
+            "name": "Launch Java Program",
+            "request": "launch",
+            "mainClass": ""
+        },
+        {
+            "name": "Attach to Integrated Browser",
+            "request": "attach",
+            "type": "editor-browser",
+            "webRoot": "${workspaceFolder}"
+        },
+        {
+            "type": "node",
+            "request": "attach",
+            "name": "Containers: Attach to Node",
+            "remoteRoot": "/usr/src/app"
+        },
+        {
+            "type": "java",
+            "request": "attach",
+            "name": "Attach by Process ID",
+            "processId": "${command:PickJavaProcess}"
+        },
+        {
+            "name": ".NET Core Attach",
+            "type": "coreclr",
+            "request": "attach"
+        },
+        {
+>>>>>>> 2379c2458a7cd17a73e54a18f3f42ae9afe9d5e9
             "type": "node",
             "request": "attach",
             "name": "Containers: Attach to Node",
