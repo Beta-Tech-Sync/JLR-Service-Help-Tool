@@ -15,5 +15,9 @@
         "dotnet clean": true,
         "git commit": true
     },
-    "dotnet.defaultSolution": "VehicleServiceTool.sln"
+    "dotnet.defaultSolution": "VehicleServiceTool.sln",
+    "files.autoSave": "onWindowChange",
+    "files.exclude": {
+        "": true
+    }
 }
