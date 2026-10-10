@@ -1,9 +1,6 @@
 {
     "configurations": [
-        
-
-       
-        {
+                {
             "name": "C#: <project-name> Debug",
             "projectPath": "${workspaceFolder}/<relative-path-to-project-folder><project-name>.csproj",
             "request": "launch",
