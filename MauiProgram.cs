@@ -1,10 +1,16 @@
 namespace VehicleServiceTool;
 
-public static class MauiProgram
+public abstract static class MauiProgramBase
 {
-    public static void Main() => CreateMauiApp();
+    public static abstract MauiApp CreateMauiApp();
+    public static abstract void Main();
+}
 
-    public static MauiApp CreateMauiApp()
+public static class MauiProgram : MauiProgramBase
+{
+    public override void Main() => CreateMauiApp();
+
+    public override MauiApp CreateMauiApp()
     {
 #pragma warning disable CA1416 // Validate platform compatibility
         var builder = MauiApp.CreateBuilder();

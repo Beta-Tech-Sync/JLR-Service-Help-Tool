@@ -1,14 +1,17 @@
-using VehicleServiceTool.Services;
-using VehicleServiceTool.Models;
-using Xunit;
 using System;
+using System.Diagnostics;
 using System.Threading.Tasks;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using VehicleServiceTool.Models;
+using VehicleServiceTool.Services;
 
 namespace VehicleServiceTool.Tests;
 
-public sealed class ServiceResetWorkflowTests
+[TestClass]
+[DebuggerDisplay($"{{{nameof(GetDebuggerDisplay)}(),nq}}")]
+public sealed class ServiceResetWorkflowTests : IServiceResetWorkflowTests
 {
-    [Fact]
+    [TestMethod]
     public void Vehicle_support_matrix_identifies_supported_vehicles()
     {
         var vehicle = new VehicleIdentity(
@@ -22,10 +25,10 @@ public sealed class ServiceResetWorkflowTests
         var matrix = new VehicleSupportMatrix();
         var supported = matrix.IsVehicleSupported(vehicle);
 
-        Assert.True(supported);
+        Assert.IsTrue(supported);
     }
 
-    [Fact]
+    [TestMethod]
     public async Task Demo_adapter_throws_on_reset_without_capability()
     {
         var workflow = new ServiceResetWorkflow(new DemoDiagnosticAdapter());
@@ -37,7 +40,17 @@ public sealed class ServiceResetWorkflowTests
             new MaintenanceRecord(MaintenanceType.FilterReplacement, true, DateTime.Now, "Filter replaced")
         };
 
-        await Assert.ThrowsAsync<NotSupportedException>(() => 
+        await Assert.ThrowsExceptionAsync<NotSupportedException>(() =>
             workflow.ResetServiceCodesAsync(maintenance, disclaimerAccepted: true));
+    }
+
+    private string GetDebuggerDisplay()
+    {
+        return NewMethod();
+
+        string NewMethod()
+        {
+            return ToString();
+        }
     }
 }
