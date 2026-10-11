@@ -1,7 +1,3 @@
-using Microsoft.Extensions.DependencyInjection;
-using VehicleServiceTool.Models;
-using VehicleServiceTool.Services;
-
 namespace VehicleServiceTool.Views;
 
 public partial class MainPage : ContentPage
