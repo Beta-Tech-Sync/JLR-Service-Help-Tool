@@ -1,102 +1,16 @@
 {
+    "version": "0.2.0",
     "configurations": [
-        
+        {
+            "name": "C#: VehicleServiceTool Debug",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/VehicleServiceTool.csproj"
+        },
         {
             "name": ".NET Core Attach",
             "type": "coreclr",
             "request": "attach"
-        },
-
-        
-
-        
-
-        {
-            "type": "java",
-            "name": "Launch Java Program",
-            "request": "launch",
-            "mainClass": ""
-        },
-        {
-            "name": "C#: <project-name> Debug",
-            "projectPath": "${workspaceFolder}/<relative-path-to-project-folder><project-name>.csproj",
-            "request": "launch",
-            "type": "dotnet"
-        },
-        {
-            "args": [],
-            "cwd": "${workspaceFolder}",
-            "env": {
-                "ASPNETCORE_ENVIRONMENT": "Development"
-            },
-            "name": ".NET Core Launch (web)",
-            "preLaunchTask": "build",
-            "program": "${workspaceFolder}/bin/Debug/<target-framework>/<project-name.dll>",
-            "request": "launch",
-            "serverReadyAction": {
-                "action": "openExternally",
-                "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
-            },
-            "sourceFileMap": {
-                "/Views": "${workspaceFolder}/Views"
-            },
-            "stopAtEntry": false,
-            "type": "coreclr"
-        },
-        {
-            "cwd": "${workspaceFolder}",
-            "hosted": true,
-            "name": "Launch and Debug Hosted Blazor WebAssembly App",
-            "program": "${workspaceFolder}/bin/Debug/<target-framework>/<project-name.dll>",
-            "request": "launch",
-            "type": "blazorwasm"
-        },
-        {
-            "type": "java",
-            "mainClass": "",
-            "name": "Launch Java Program",
-            "request": "launch"
-        },
-        {
-            "name": "Attach to Integrated Browser",
-            "request": "attach",
-            "type": "editor-browser",
-            "webRoot": "${workspaceFolder}"
-        },
-        {
-            "name": "Attach by Process ID",
-            "processId": "${command:PickJavaProcess}",
-            "request": "attach",
-            "type": "java"
-        },
-        {
-            "name": ".NET Core Attach",
-            "request": "attach",
-            "type": "coreclr"
-        },
-        {
-            "type": "node",
-            "name": "Containers: Attach to Node",
-            "remoteRoot": "/usr/src/app",
-            "request": "attach"
-        },
-        {
-            "args": [],
-            "console": "internalConsole",
-            "cwd": "${workspaceFolder}",
-            "name": ".NET Core Launch (console)",
-            "preLaunchTask": "dotnet: build",
-            "program": "${workspaceFolder}/bin/Debug/<target-framework>/<project-name.dll>",
-            "request": "launch",
-            "stopAtEntry": false,
-            "type": "coreclr"
-        },
-        {
-            "name": "C#: <project-name> Debug",
-            "projectPath": "${workspaceFolder}/<relative-path-to-project-folder><project-name>.csproj",
-            "request": "launch",
-            "type": "dotnet"
         }
-    ],
-    "version": "0.2.0"
+    ]
 }
