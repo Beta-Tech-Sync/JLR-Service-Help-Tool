@@ -24,6 +24,8 @@
   <!-- Exclude test files from the main app project (Tests are a separate test project in Tests\) -->
   <ItemGroup>
     <Compile Remove="Tests\**\*.cs" />
+    <Compile Remove="VehicleServiceTool.Core\**\*.cs" />
     <None Remove="Tests\**\*.xaml" />
+    <None Remove="VehicleServiceTool.Core\**" />
   </ItemGroup>
 </Project>

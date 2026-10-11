@@ -6,4 +6,9 @@
     <Nullable>enable</Nullable>
     <Platforms>AnyCPU;x64</Platforms>
   </PropertyGroup>
+  <!-- Unfinished RFID/OBD feature sketches (not yet compilable); excluded until implemented -->
+  <ItemGroup>
+    <Compile Remove="Models\MaintenanceCertificate.cs;Models\OBDDiagnostics.cs;Models\RFIDPart.cs;Models\ServiceCostBreakdown.cs;Models\MaintenanceStepRecord.cs" />
+    <Compile Remove="Services\IOBDAdapterService.cs;Services\IRFIDScannerService.cs;Services\IServiceCostCalculator.cs" />
+  </ItemGroup>
 </Project>
