@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using VehicleServiceTool.Models;
 
 namespace VehicleServiceTool.Core.Models
 {
@@ -130,7 +131,7 @@ namespace VehicleServiceTool.Core.Models
         /// <summary>
         /// Summary of service for consumer display.
         /// </summary>
-        public ServiceInsightReport Summary { get; set; } = new();
+        public ServiceInsightReport? Summary { get; set; }
 
         /// <summary>
         /// Cost breakdown: parts, labor, environmental fees, dealer comparison, ROI on hardware.
@@ -138,7 +139,7 @@ namespace VehicleServiceTool.Core.Models
         public ServiceCostBreakdown? CostBreakdown { get; set; }
 
         public override string ToString()
-            => $"Certificate {CertificateId} | {Vehicle?.Nickname ?? "Unknown"} | {IssuedDate:G} | " +
+            => $"Certificate {CertificateId} | {Vehicle?.DisplayName ?? "Unknown"} | {IssuedDate:G} | " +
                $"Parts: {VerifiedParts.Count} | Gates: {(AllSafetyGatesPassed ? "✓ PASS" : "✗ FAIL")} | " +
                $"Cost: {CostBreakdown?.TotalCost:F2} (Savings: {CostBreakdown?.SavingsVsDealer:F2})";
     }
