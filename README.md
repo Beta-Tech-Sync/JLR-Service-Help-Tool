@@ -12,25 +12,33 @@ Oil-level data may be read from a vehicle once a compatible adapter is implement
 
 ## Prerequisites
 
-- Windows 10/11
-- Visual Studio 2022 with the .NET MAUI workload, or the matching .NET SDK and MAUI workloads
-- Android SDK/emulator for Android builds
-- A tested, vehicle-compatible BLE or USB adapter; this starter currently uses a read-only demo adapter
+- .NET SDK 10.0.400 (see `global.json`)
+- Windows 10/11 and the .NET MAUI Windows workload to build the app as CI does
+- Android SDK/emulator only if building for Android
+
+No live diagnostic adapter is implemented. Do not connect this demo to a vehicle or treat it as validated for vehicle use.
 
 ## Run
 
-Open `VehicleServiceTool.csproj` in Visual Studio and choose either an Android emulator/device or a Windows target. The current app uses a non-writing demo adapter and is not ready for live vehicle operation.
+Build and test from the repository root:
+
+```bash
+dotnet build ./VehicleServiceTool.csproj
+dotnet test ./Tests/VehicleServiceTool.Tests.csproj
+```
+
+To run the app, open `VehicleServiceTool.csproj` in Visual Studio and choose a supported target. The current app uses a non-writing demo adapter and is not ready for live vehicle operation.
 
 ## Architecture
 
 - `Views/`: simple consumer workflow
-- `Models/`: generic vehicle identity, maintenance, and diagnostic data
-- `Services/IDiagnosticAdapter.cs`: hardware/protocol boundary
-- `Services/DemoDiagnosticAdapter.cs`: non-writing demo implementation
-- `Services/ServiceWorkflow.cs`: inspect -> confirm -> execute -> verify workflow plus consumer guidance
-- `Models/DiagnosticCapabilities.cs`: per-adapter feature declarations
-- `Models/MaintenanceStatus.cs`: oil-level, oil-filter, leak-inspection, and waste-handling safety state
-- `Models/ServiceInsightReport.cs`: safety, budget, greenhouse-gas, and audit-summary guidance
-- `Models/VehicleCatalogEntry.cs` and `Services/VehicleCatalog.cs`: automatic model matching
+- `VehicleServiceTool.Core/Models/`: generic vehicle identity, maintenance, and diagnostic data
+- `VehicleServiceTool.Core/Services/IDiagnosticAdapter.cs`: diagnostic adapter contract
+- `VehicleServiceTool.Core/Services/DemoDiagnosticAdapter.cs`: non-writing demo implementation
+- `VehicleServiceTool.Core/Services/ServiceWorkflow.cs`: connect, inspect, confirm, execute, and verify safeguards plus consumer guidance
+- `VehicleServiceTool.Core/Models/DiagnosticCapabilities.cs`: per-adapter feature declarations
+- `VehicleServiceTool.Core/Models/MaintenanceStatus.cs`: oil-level, oil-filter, leak-inspection, and waste-handling safety state
+- `VehicleServiceTool.Core/Models/ServiceInsightReport.cs`: safety, budget, greenhouse-gas, and audit-summary guidance
+- `VehicleServiceTool.Core/Services/VehicleCatalog.cs` and `Models/VehicleCatalogEntry.cs`: vehicle lookup profiles
 
 A real adapter implementation would require independent compatibility validation, verified support for each operation, and explicit capability checks before any write. The reset path requires both a catalog match and adapter capability. Keep the consumer workflow limited to safe service information and scheduled maintenance; do not add immobilizer operations, arbitrary ECU coding, or forced DPF procedures.
