@@ -121,7 +121,7 @@ namespace VehicleServiceTool.Core.Models
                 if (!AllSafetyGatesPassed)
                     return ServiceResetPermission.Blocked;
 
-                if (PostServiceDiagnostics?.HealthStatus == DiagnosticHealthStatus.Unwell)
+                if (PostServiceDiagnostics?.HealthStatus is DiagnosticHealthStatus.Warning or DiagnosticHealthStatus.Fault)
                     return ServiceResetPermission.Review;
 
                 return ServiceResetPermission.Approved;
