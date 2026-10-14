@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using VehicleServiceTool.Models;
 
 namespace VehicleServiceTool.Core.Models
 {
@@ -120,7 +121,7 @@ namespace VehicleServiceTool.Core.Models
                 if (!AllSafetyGatesPassed)
                     return ServiceResetPermission.Blocked;
 
-                if (PostServiceDiagnostics?.HealthStatus == DiagnosticHealthStatus.Unwell)
+                if (PostServiceDiagnostics?.HealthStatus == DiagnosticHealthStatus.Fault)
                     return ServiceResetPermission.Review;
 
                 return ServiceResetPermission.Approved;
@@ -138,7 +139,7 @@ namespace VehicleServiceTool.Core.Models
         public ServiceCostBreakdown? CostBreakdown { get; set; }
 
         public override string ToString()
-            => $"Certificate {CertificateId} | {Vehicle?.Nickname ?? "Unknown"} | {IssuedDate:G} | " +
+            => $"Certificate {CertificateId} | {Vehicle?.DisplayName ?? "Unknown"} | {IssuedDate:G} | " +
                $"Parts: {VerifiedParts.Count} | Gates: {(AllSafetyGatesPassed ? "✓ PASS" : "✗ FAIL")} | " +
                $"Cost: {CostBreakdown?.TotalCost:F2} (Savings: {CostBreakdown?.SavingsVsDealer:F2})";
     }
