@@ -116,6 +116,14 @@
     private async Task ReadAsync()
     {
         Error = string.Empty;
+        Vehicle = null;
+        Maintenance = null;
+        Insight = null;
+        VehicleCatalogMatch = false;
+        CatalogMessage = string.Empty;
+        FaultMessage = string.Empty;
+        Status = "Inspecting vehicle and service data…";
+
         try
         {
             Vehicle = await Workflow.ReadVehicleAsync();
@@ -141,6 +149,7 @@
         }
         catch (Exception exception) when (exception is InvalidOperationException or NotSupportedException)
         {
+            Status = "Inspection failed. Try reading the vehicle again.";
             Error = exception.Message;
         }
     }
@@ -163,6 +172,7 @@
 
     private async Task ResetAsync()
     {
+        Error = string.Empty;
         if (Maintenance is null || !Workflow.Adapter.Capabilities.ResetServiceCodes)
             return;
 
@@ -172,6 +182,7 @@
         if (!confirmed)
             return;
 
+        Status = "Resetting and verifying service reminder…";
         try
         {
             var reset = await Workflow.ResetServiceReminderAsync(Maintenance, VehicleCatalogMatch);
@@ -182,6 +193,7 @@
         }
         catch (Exception exception) when (exception is InvalidOperationException or NotSupportedException)
         {
+            Status = "Reset could not be completed or verified.";
             Error = exception.Message;
         }
     }
