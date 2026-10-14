@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" role="img" aria-labelledby="title desc">
   <title id="title">Service companion architecture</title>
-  <desc id="desc">The MAUI service screen calls ServiceWorkflow. Capability and maintenance checks guard operations through the diagnostic adapter interface. The demo adapter is read-only; a future adapter is not implemented.</desc>
+  <desc id="desc">The Blazor web screen calls ServiceWorkflow. Capability and maintenance checks guard operations through the diagnostic adapter interface. The demo adapter is read-only; a future adapter is not implemented.</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#45564d"/></marker>
     <style>
@@ -10,7 +10,7 @@
   <rect width="1000" height="650" fill="#f7f6ef"/>
   <text x="40" y="52" class="title">Service companion · architecture</text>
   <rect x="55" y="95" width="270" height="110" rx="14" class="box"/>
-  <text x="190" y="132" text-anchor="middle" class="label">MAUI service screen</text>
+  <text x="190" y="132" text-anchor="middle" class="label">Blazor web screen</text>
   <text x="190" y="160" text-anchor="middle" class="small">Connect · vehicle data · checklist</text>
   <text x="190" y="183" text-anchor="middle" class="small">Guidance · audit summary</text>
   <rect x="365" y="95" width="275" height="110" rx="14" class="box"/>

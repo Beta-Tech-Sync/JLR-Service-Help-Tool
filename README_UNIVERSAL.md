@@ -1,223 +1,43 @@
 # BETA Service Vehicle Tool v0.25
 
-A beta MAUI application for consumer vehicle-service guidance. Its demo adapter is read-only; no live vehicle diagnostic or reset operation is implemented.
+This is the architecture and development guide for the browser-based vehicle service companion. It uses ASP.NET Core Blazor and the .NET 10 SDK. The demo adapter is read-only and no live vehicle adapter is implemented.
 
-## Features
+## Consumer-first workflow
 
-- **Vehicle records**: Retain vehicle identity and service information while omitting brand names from consumer-facing displays and documents
-- **Service Code Reading**: Adapter contract only; no live vehicle adapter is implemented
-- **Maintenance Tracking**: Record completed maintenance with dates and notes
-- **Disclaimer Workflow**: Legal safety gate requiring technician acceptance before reset
-- **Read-Only Demo Adapter**: Safe testing environment with demo vehicle support
-- **Cross-Platform**: Built with .NET MAUI for desktop and mobile deployment
+1. **Connect** to the in-app demo adapter.
+2. **Inspect** sample vehicle identity, service codes, and maintenance data.
+3. **Confirm** service evidence, including oil-filter replacement, leak inspection, and responsible waste handling.
+4. **Execute** is unavailable in the demo. Vehicle writes require an independently validated adapter, explicit capability checks, and safety controls.
+5. **Verify** any future operation by inspecting the result; this capability is not implemented in the demo.
 
-## Project Structure
+The interface includes safety, affordability, environmental, and audit-summary guidance. A vehicle catalog match is a lookup aid, not proof of diagnostic compatibility. The demo is not for real-vehicle testing.
 
-```
-VehicleServiceTool/                    # MAUI Application UI
-├── Views/                              # XAML UI pages
-├── App.xaml                           # Application entry point
-└── MauiProgram.cs                     # MAUI configuration
+## Project structure
 
-VehicleServiceTool.Core/               # Shared Business Logic
-├── Models/                            
-│   ├── ServiceCode.cs                 # Service code with type enum
-│   ├── MaintenanceRecord.cs           # Maintenance tracking
-│   ├── VehicleIdentity.cs             # Vehicle identification
-│   ├── SupportedVehicle.cs            # Vehicle catalog entry
-│   ├── DiagnosticCapabilities.cs      # Adapter capability flags
-│   └── ServiceDisclaimer.cs           # Legal disclaimer template
-├── Services/
-│   ├── IDiagnosticAdapter.cs          # Interface all adapters implement
-│   ├── DemoDiagnosticAdapter.cs       # Read-only demo implementation
-│   ├── VehicleSupportMatrix.cs        # Master vehicle support list
-│   └── ServiceResetWorkflow.cs        # Core reset business logic
-
-Tests/                                 # Unit Tests
-└── ServiceResetWorkflowTests.cs       # Workflow and support matrix tests
+```text
+Components/                    Blazor interface and layout
+VehicleServiceTool.Core/       Shared models and service workflow
+  Models/
+  Services/
+Tests/                         Core workflow tests
+wwwroot/                       Web styles and static assets
+Program.cs                     ASP.NET Core startup and dependency registration
+VehicleServiceTool.csproj      Web application project
 ```
 
-## Architecture Overview
+## Build, run, and test
 
-### Core Workflow (Consumer-First)
-
-1. **Connect**: Initialize diagnostic adapter for the vehicle
-2. **Inspect**: Read active service codes and maintenance history
-3. **Confirm**: Technician verifies all maintenance was completed
-4. **Accept**: Technician reviews and accepts legal disclaimer
-5. **Execute**: Service codes are reset (only when all conditions met)
-6. **Verify**: Confirm codes were cleared successfully
-
-### IDiagnosticAdapter Interface
-
-All vehicle adapters must implement:
-
-```csharp
-public interface IDiagnosticAdapter
-{
-    DiagnosticCapabilities SupportedCapabilities { get; }
-    
-    Task<VehicleIdentity?> ReadVehicleIdentityAsync();
-    Task<IEnumerable<ServiceCode>> ReadActiveServiceCodesAsync();
-    Task<IEnumerable<MaintenanceRecord>> ReadMaintenanceHistoryAsync();
-    Task ResetServiceCodesAsync(bool disclaimerAccepted);
-}
-```
-
-### Capability-Based Access Control
-
-Adapters declare their capabilities via `DiagnosticCapabilities`:
-- `ReadVehicleIdentity`: Can identify the vehicle
-- `ReadServiceCodes`: Can read active fault codes
-- `ReadMaintenanceData`: Can read maintenance history  
-- `ResetServiceCodes`: Can reset codes (requires disclaimer + maintenance validation)
-
-**Important**: The demo adapter is intentionally read-only and throws `NotSupportedException` for reset operations. This prevents accidental code resets in test environments.
-
-### Reset Validation (ServiceResetWorkflow)
-
-The workflow enforces **all** conditions before reset:
-
-1. ✅ Vehicle is supported (in support matrix)
-2. ✅ Adapter has `ResetServiceCodes` capability  
-3. ✅ Technician has completed ALL maintenance
-4. ✅ Technician has accepted the legal disclaimer
-5. ✅ Adapter successfully processes the reset
-
-If **any** condition fails, reset is rejected with a specific error message.
-
-## Vehicle Lookup Profiles
-
-The lookup catalog retains selected vehicle records from 2010-2016, including SUV and sedan profiles with V6 or V8 engine-family labels. Manufacturer names are not displayed in consumer-facing records. These are lookup profiles only, not a certified support list: model year, engine, market, control module, and adapter compatibility must be independently verified. The app does not persist a vehicle log to disk yet, and VINs should be treated as sensitive data.
-
-## Building the Project
-
-### Prerequisites
-- .NET SDK 10.0 or later
-- MAUI workload installed: `dotnet workload install maui`
-
-### Build Commands
+Requires the .NET 10 SDK; no platform workload is needed.
 
 ```bash
-# Build the solution
-dotnet build
-
-# Run tests
-dotnet test
-
-# Build MAUI application (requires MAUI workload)
-dotnet build -f net10.0-windows
-```
-
-## Testing
-
-Focused tests validate the core functionality:
-
-1. **VehicleCatalog tests**: Check selected V6/V8 profile matching and reject unknown engine/year data
-2. **Workflow tests**: Confirm capability gating, checklist validation, and demo read-only behavior
-
-```bash
+dotnet build VehicleServiceTool.csproj
+dotnet run --project VehicleServiceTool.csproj
 dotnet test Tests/VehicleServiceTool.Tests.csproj
 ```
 
-All tests must pass before deploying changes.
+## Safety boundaries
 
-## Implementing a Real Adapter
-
-To add support for an actual diagnostic protocol (OBD-II, vendor-specific):
-
-```csharp
-public class OBDIIDiagnosticAdapter : IDiagnosticAdapter
-{
-    public DiagnosticCapabilities SupportedCapabilities 
-        => DiagnosticCapabilities.FullAccess;
-    
-    public async Task<VehicleIdentity?> ReadVehicleIdentityAsync()
-    {
-        // Query VIN and vehicle data from OBD-II device
-        // Return null if vehicle not identified
-    }
-    
-    public async Task<IEnumerable<ServiceCode>> ReadActiveServiceCodesAsync()
-    {
-        // Read P0xxx codes from vehicle
-        // Classify as Maintenance/Inspection/Diagnostic
-    }
-    
-    public async Task<IEnumerable<MaintenanceRecord>> ReadMaintenanceHistoryAsync()
-    {
-        // Read vehicle service history (oil changes, filter replacements, etc)
-        // Return maintenance already performed
-    }
-    
-    public async Task ResetServiceCodesAsync(bool disclaimerAccepted)
-    {
-        // Send reset command only if disclaimerAccepted == true
-        // Throw InvalidOperationException if reset fails
-    }
-}
-```
-
-## Legal Disclaimer
-
-This tool requires technicians to accept a legal disclaimer before use. The disclaimer:
-
-- Confirms all maintenance was completed
-- States technician responsibility for vehicle condition
-- Warns that improper use may cause vehicle damage
-- Requires technician to accept liability
-
-**The disclaimer template is non-negotiable and must be accepted for every reset operation.**
-
-## Security Considerations
-
-- **Read-Only by Default**: Demo adapter cannot reset codes
-- **Capability Gating**: Each operation requires explicit capability check
-- **Disclaimer Enforcement**: Reset is impossible without technician acceptance
-- **No Forced Procedures**: Tool does not apply immobilizer, ECU coding, or DPF resets
-- **Extensible Interface**: Adapters can add audit logging and compliance tracking
-
-## Troubleshooting
-
-### "Vehicle Not Supported"
-- Verify the profile, year, engine family, market, control module, and adapter
-- Treat a profile match as a lookup hint only, not confirmation of diagnostic support
-
-### "Maintenance Not Completed"
-- Ensure all maintenance records are marked as completed
-- Each completed maintenance record must have a completion date
-
-### "Disclaimer Not Accepted"
-- User must review and explicitly accept the legal disclaimer
-- Reset cannot proceed without acceptance
-
-### "Operation Not Supported"
-- Adapter does not have required capability
-- Demo adapter is intentionally read-only for testing
-
-## Future Enhancements
-
-- Real OBD-II protocol support
-- Multi-language disclaimer templates
-- Audit logging and compliance tracking
-- Integration with vehicle registration databases
-- Mobile app distribution (iOS/Android)
-- Web-based dashboard for fleet management
-
-## License
-
-See LICENSE file for details.
-
-## Contributing
-
-1. Add new vehicle to `VehicleSupportMatrix.cs` with correct VIN prefix
-2. Implement `IDiagnosticAdapter` for your diagnostic protocol
-3. Add unit tests in `Tests/ServiceResetWorkflowTests.cs`
-4. Run `dotnet test` to verify no regressions
-5. All tests must pass before pull request
-
----
-
-**Last Updated**: Current Session  
-**Version**: 0.25 (Beta)
-**Status**: Core tests run separately; the MAUI app requires the matching workload, and the demo adapter is read-only.
+- Keep all vehicle operations behind `IDiagnosticAdapter` and enforce its declared capabilities.
+- The registered demo adapter is non-writing; keep vehicle writes disabled until independent validation and explicit safety controls exist.
+- Do not instruct users to connect this demo to a vehicle or treat it as suitable for live testing.
+- Do not add immobilizer operations, arbitrary ECU coding, or forced DPF procedures.
