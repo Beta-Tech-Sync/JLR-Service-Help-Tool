@@ -1,4 +1,4 @@
-name: .NET Core Desktop
+name: .NET Web
 
 on:
   push:
@@ -7,14 +7,12 @@ on:
     branches: [ "master" ]
 
 jobs:
-
   build:
-
     strategy:
       matrix:
         configuration: [Debug, Release]
 
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
 
     steps:
     - name: Checkout
@@ -24,9 +22,6 @@ jobs:
       uses: actions/setup-dotnet@v4
       with:
         global-json-file: global.json
-
-    - name: Install MAUI workload
-      run: dotnet workload install maui-windows
 
     - name: Build
       run: dotnet build ./VehicleServiceTool.csproj --configuration ${{ matrix.configuration }}

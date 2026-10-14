@@ -1,0 +1,188 @@
+@page "/"
+@inject ServiceWorkflow Workflow
+@inject VehicleCatalog Catalog
+@inject IJSRuntime JavaScript
+
+<PageTitle>Vehicle Service Companion</PageTitle>
+
+<div class="page-shell">
+    <header class="hero">
+        <p class="eyebrow">BETA SERVICE VEHICLE TOOL v0.25</p>
+        <h1>Vehicle Service Companion</h1>
+        <p class="lead">Inspect first, confirm the checklist, then use the evidence to make safer, more affordable maintenance decisions and keep today’s vehicle serviceable while planning a future lower-emission upgrade.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="connection-heading">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">CONNECT · INSPECT · CONFIRM</p>
+                <h2 id="connection-heading">Vehicle check</h2>
+            </div>
+            <span class="status">@Status</span>
+        </div>
+        <div class="actions">
+            <button @onclick="ConnectAsync" disabled="@IsConnected">Connect demo adapter</button>
+            <button class="secondary" @onclick="ReadAsync" disabled="@(!IsConnected)">Read vehicle and service data</button>
+        </div>
+        @if (!string.IsNullOrWhiteSpace(Error))
+        {
+            <p class="alert" role="alert">@Error</p>
+        }
+        <dl class="vehicle-grid">
+            <dt>Vehicle</dt><dd>@(Vehicle?.Description ?? "—")</dd>
+            <dt>VIN</dt><dd>@(Vehicle?.Vin ?? "—")</dd>
+            <dt>Service reminder</dt><dd>@(Vehicle is null ? "—" : Vehicle.ServiceReminderActive ? "Active" : "Clear")</dd>
+            <dt>Oil level</dt><dd>@(Maintenance?.OilLevel.ToString() ?? "—")</dd>
+            <dt>Oil filter evidence</dt><dd>@(Maintenance?.OilFilter.ToString() ?? "—")</dd>
+        </dl>
+        @if (Vehicle is not null)
+        {
+            <p class="muted">@CatalogMessage</p>
+            <p class="muted">@FaultMessage</p>
+        }
+    </section>
+
+    <section class="panel" aria-labelledby="checklist-heading">
+        <p class="eyebrow">EVIDENCE CHECKLIST</p>
+        <h2 id="checklist-heading">Confirm completed work</h2>
+        <div class="checklist">
+            <label><input type="checkbox" @bind="OilFilterConfirmed" @bind:after="UpdateChecklist" disabled="@(!IsInspected)" /> I replaced the oil filter and can evidence it.</label>
+            <label><input type="checkbox" @bind="LeakInspectionPassed" @bind:after="UpdateChecklist" disabled="@(!IsInspected)" /> I inspected for leaks after the service.</label>
+            <label><input type="checkbox" @bind="WasteOilHandled" @bind:after="UpdateChecklist" disabled="@(!IsInspected)" /> Used oil has been contained for compliant recycling.</label>
+            <label><input type="checkbox" @bind="PartsRecycled" @bind:after="UpdateChecklist" disabled="@(!IsInspected)" /> Used filter and packaging have been sorted for recycling.</label>
+            <label><input type="checkbox" @bind="ServiceConfirmed" @bind:after="UpdateChecklist" disabled="@(!IsInspected)" /> I confirm the oil and filter service is complete.</label>
+        </div>
+    </section>
+
+    <section class="panel" aria-labelledby="guidance-heading">
+        <p class="eyebrow">SAFETY · BUDGET · ENVIRONMENT</p>
+        <h2 id="guidance-heading">Service guidance</h2>
+        @if (Insight is null)
+        {
+            <p class="muted">Read the vehicle to build a service checklist summary.</p>
+        }
+        else
+        {
+            <dl class="guidance-grid">
+                <dt>Safety</dt><dd>@Insight.SafetySummary</dd>
+                <dt>Budget</dt><dd>@Insight.BudgetSummary</dd>
+                <dt>Greenhouse gases</dt><dd>@Insight.EnvironmentalSummary</dd>
+                <dt>Next action</dt><dd>@Insight.RecommendedAction</dd>
+            </dl>
+            <h3>Audit-ready summary</h3>
+            <pre>@Insight.AuditSummary</pre>
+        }
+        <p class="muted">The demo adapter is read-only and does not communicate with real vehicles. A catalog match is not proof of diagnostic compatibility.</p>
+        <div class="actions">
+            <button class="danger" @onclick="ResetAsync" disabled="@(Insight is null || !Insight.ResetRecommended)">Reset service reminder</button>
+            <span class="muted">Vehicle writes are unavailable in this demo.</span>
+        </div>
+    </section>
+</div>
+
+@code {
+    private bool IsConnected;
+    private VehicleIdentity? Vehicle;
+    private MaintenanceStatus? Maintenance;
+    private ServiceInsightReport? Insight;
+    private bool VehicleCatalogMatch;
+    private bool OilFilterConfirmed;
+    private bool LeakInspectionPassed;
+    private bool WasteOilHandled;
+    private bool PartsRecycled;
+    private bool ServiceConfirmed;
+    private string Status = "Adapter not connected";
+    private string Error = string.Empty;
+    private string CatalogMessage = string.Empty;
+    private string FaultMessage = string.Empty;
+
+    private bool IsInspected => Maintenance is not null;
+
+    private async Task ConnectAsync()
+    {
+        Error = string.Empty;
+        try
+        {
+            await Workflow.ConnectAsync();
+            IsConnected = true;
+            Status = "Demo adapter connected. Inspect the vehicle before confirming work.";
+        }
+        catch (Exception exception)
+        {
+            Error = exception.Message;
+        }
+    }
+
+    private async Task ReadAsync()
+    {
+        Error = string.Empty;
+        try
+        {
+            Vehicle = await Workflow.ReadVehicleAsync();
+            var faults = await Workflow.ReadFaultsAsync();
+            Maintenance = await Workflow.ReadMaintenanceAsync();
+
+            var match = Catalog.Find(Vehicle);
+            VehicleCatalogMatch = match is not null;
+            CatalogMessage = match is null
+                ? "Vehicle catalog match: not found; write operations remain unavailable."
+                : $"Vehicle catalog profile matched ({match.FirstModelYear}-{match.LastModelYear}); this does not confirm live diagnostic support.";
+            FaultMessage = faults.Count == 0
+                ? "No active service codes reported."
+                : $"{faults.Count} service or advisory code(s) reported.";
+
+            OilFilterConfirmed = Maintenance.OilFilter == ServiceEvidenceStatus.Confirmed;
+            LeakInspectionPassed = Maintenance.LeakInspectionPassed;
+            WasteOilHandled = Maintenance.WasteOilHandledSafely;
+            PartsRecycled = Maintenance.OldPartsRecycled;
+            ServiceConfirmed = Maintenance.ServiceWorkConfirmed;
+            Status = FaultMessage;
+            UpdateChecklist();
+        }
+        catch (Exception exception) when (exception is InvalidOperationException or NotSupportedException)
+        {
+            Error = exception.Message;
+        }
+    }
+
+    private void UpdateChecklist()
+    {
+        if (Maintenance is null)
+            return;
+
+        Maintenance = Maintenance with
+        {
+            OilFilter = OilFilterConfirmed ? ServiceEvidenceStatus.Confirmed : ServiceEvidenceStatus.NotConfirmed,
+            LeakInspectionPassed = LeakInspectionPassed,
+            WasteOilHandledSafely = WasteOilHandled,
+            OldPartsRecycled = PartsRecycled,
+            ServiceWorkConfirmed = ServiceConfirmed
+        };
+        Insight = Workflow.BuildServiceInsight(Maintenance, VehicleCatalogMatch);
+    }
+
+    private async Task ResetAsync()
+    {
+        if (Maintenance is null || !Workflow.Adapter.Capabilities.ResetServiceCodes)
+            return;
+
+        var confirmed = await JavaScript.InvokeAsync<bool>(
+            "confirm",
+            "Only reset after the service has actually been completed and verified.");
+        if (!confirmed)
+            return;
+
+        try
+        {
+            var reset = await Workflow.ResetServiceReminderAsync(Maintenance, VehicleCatalogMatch);
+            Vehicle = await Workflow.ReadVehicleAsync();
+            Status = reset && !Vehicle.ServiceReminderActive
+                ? "Reset completed and verified."
+                : "Reset result could not be verified; inspect the vehicle again.";
+        }
+        catch (Exception exception) when (exception is InvalidOperationException or NotSupportedException)
+        {
+            Error = exception.Message;
+        }
+    }
+}
