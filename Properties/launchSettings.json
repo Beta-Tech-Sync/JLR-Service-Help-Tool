@@ -6,7 +6,6 @@
     "Profile 1": {
       "commandName": "Project",
       "commandLineArgs": "Deploy.MD",
-      "workingDirectory": "C:\\Users\\tonyw\\Build Vehicle Service",
       "sqlDebugging": true,
       "jsWebView2Debugging": true
     }

@@ -10,6 +10,7 @@
     <ApplicationId>com.example.vehicle.service.tool</ApplicationId>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <WindowsPackageType>None</WindowsPackageType>
     <UserSecretsId>74de8a07-8e8f-41fb-aeb0-cfa3b75c5176</UserSecretsId>
   </PropertyGroup>
   <ItemGroup>
