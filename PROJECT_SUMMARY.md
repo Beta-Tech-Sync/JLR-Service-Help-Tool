@@ -18,7 +18,7 @@ Develop a **general vehicle service guidance application** with cautious, explic
 ## 📋 WORK COMPLETED
 
 ### Phase 1: Environment & Build Fix ✅
-- Installed MAUI workload: `dotnet workload install maui`
+- Replaced the earlier MAUI baseline with the ASP.NET Core web app; no platform workload is required.
 - Created `global.json` to lock .NET SDK version
 - Fixed solution file project references
 - Created `VehicleServiceTool.Core` library (business logic separation)
