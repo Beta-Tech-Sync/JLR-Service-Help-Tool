@@ -1,13 +1,14 @@
 {
+  "$schema": "http://json.schemastore.org/launchsettings.json",
   "profiles": {
     "VehicleServiceTool": {
-      "commandName": "MsixPackage"
-    },
-    "Profile 1": {
       "commandName": "Project",
-      "commandLineArgs": "Deploy.MD",
-      "sqlDebugging": true,
-      "jsWebView2Debugging": true
+      "dotnetRunMessages": true,
+      "launchBrowser": true,
+      "applicationUrl": "http://localhost:5080",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
     }
   }
 }

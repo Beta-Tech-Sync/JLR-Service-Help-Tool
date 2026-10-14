@@ -1,5 +1,4 @@
 {
-    "dotnet.defaultSolution": "VehicleServiceTool.csproj",
     "files.autoSave": "onWindowChange",
     "files.exclude": {
         "": true

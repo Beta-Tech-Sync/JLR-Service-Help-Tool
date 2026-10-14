@@ -485,7 +485,7 @@ VehicleServiceTool.Core/Services/
 - [ ] Integrate with existing `ServiceWorkflow`
 
 ### Phase 3: UI Integration
-- [ ] Screens 1-8 in MAUI views
+- [ ] Screens 1-8 in the Blazor web UI
 - [ ] Real-time cost calculations
 - [ ] Hardware status indicators
 

@@ -4,9 +4,13 @@
     <RootNamespace>VehicleServiceTool</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <ApplicationTitle>BETA Service Vehicle Tool v0.25</ApplicationTitle>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="VehicleServiceTool.Core\VehicleServiceTool.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Tests\**\*.cs;VehicleServiceTool.Core\**\*.cs" />
   </ItemGroup>
 </Project>

@@ -175,7 +175,7 @@ VehicleServiceTool.Core/
 1. **Review the Feature Sketch**: Open `.github/FEATURE_SKETCH_RFID_OBD.md` for full UI/workflow design
 2. **Examine the Models**: Review the data classes in `VehicleServiceTool.Core/Models/`
 3. **Implement Mock Services**: Create `DemoOBDAdapterService` and `DemoRFIDScannerService` for testing
-4. **Build UI**: Update MAUI views to handle hardware initialization and step-by-step verification
+4. **Build UI**: Update the Blazor web UI for supported, safe service guidance and step-by-step verification
 5. **Integrate with Workflow**: Extend `ServiceWorkflow` to call OBD/RFID services at the right points
 
 ## Questions?

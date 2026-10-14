@@ -1,5 +1,7 @@
 # BETA Service Vehicle Tool v0.25 - Project Summary
 
+> Historical notes below describe earlier development states. The current application is an ASP.NET Core Blazor web app; MAUI and its workload are no longer used.
+
 ## ✅ PROJECT COMPLETION STATUS
 
 ### Objective
