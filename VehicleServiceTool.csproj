@@ -5,6 +5,7 @@
     <RootNamespace>VehicleServiceTool</RootNamespace>
     <UseMaui>true</UseMaui>
     <SingleProject>true</SingleProject>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <ApplicationTitle>BETA Service Vehicle Tool v0.25</ApplicationTitle>
