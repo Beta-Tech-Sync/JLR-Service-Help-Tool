@@ -32,10 +32,11 @@ public partial class MainPage : ContentPage
         }
         catch (Exception exception)
         {
-            await DisplayAlert("Connection failed", exception.Message, "OK");
+            await DisplayAlertAsync("Connection failed", exception.Message, "OK");
         }
     }
 
+    [Obsolete]
     private async void OnReadClicked(object sender, EventArgs e)
     {
         try
@@ -78,6 +79,7 @@ public partial class MainPage : ContentPage
         UpdateChecklistState();
     }
 
+    [Obsolete]
     private async void OnResetClicked(object sender, EventArgs e)
     {
         if (maintenance is null)
