@@ -13,7 +13,8 @@
 			"task": "clean",
 			"group": "clean",
 			"problemMatcher": [],
-			"label": "dotnet: clean"
+			"label": "dotnet: clean",
+			"inAgents": true
 		}
 	]
 }
