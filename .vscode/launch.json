@@ -2,10 +2,21 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "name": ".NET Core Attach",
+            "type": "coreclr",
+            "request": "attach"
+        },
+        {
+            "name": "C#: <project-name> Debug",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/<relative-path-to-project-folder><project-name>.csproj"
+        },
+        {
             "name": "Launch Integrated Browser",
             "request": "launch",
             "type": "editor-browser",
-            "url": "http://localhost:8080",
+            "url": "http://localhost:${input:appPort}",
             "webRoot": "${workspaceFolder}/wwwroot"
         },
         {
@@ -24,6 +35,14 @@
             "name": ".NET Core Attach",
             "type": "coreclr",
             "request": "attach"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "appPort",
+            "type": "promptString",
+            "description": "Port the app is running on (see Properties/launchSettings.json applicationUrl)",
+            "default": "8080"
         }
     ]
 }
