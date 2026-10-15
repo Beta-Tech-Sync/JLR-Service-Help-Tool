@@ -6,5 +6,6 @@
     },
     "search.useGlobalIgnoreFiles": true,
     "search.useIgnoreFiles": true,
-    "search.useParentIgnoreFiles": true
+    "search.useParentIgnoreFiles": true,
+    "workbench.editor.showTabs": "single"
 }
