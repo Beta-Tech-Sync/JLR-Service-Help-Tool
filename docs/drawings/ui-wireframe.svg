@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-labelledby="title desc">
+  <title id="title">Conceptual vehicle service screen wireframe</title>
+  <desc id="desc">A conceptual single scrollable service page with adapter status, vehicle inspection data, maintenance checklist, consumer guidance, audit summary, and a disabled reset button for the read-only demo.</desc>
+  <defs><style>text{font-family:Arial,sans-serif;fill:#26352e}.title{font-size:27px;font-weight:700}.brand{font-size:11px;letter-spacing:2px;fill:#a85f37}.head{font-size:19px;font-weight:700}.label{font-size:13px;fill:#56645c}.value{font-size:13px;font-weight:700}.body{font-size:12px}.tiny{font-size:11px}.frame{fill:#fffdf7;stroke:#68786e;stroke-width:3}.card{fill:#f7f6ef;stroke:#c5c9bf;stroke-width:1.5}.button{fill:#e8f0e8;stroke:#718475;stroke-width:1.5}.disabled{fill:#eadfd9;stroke:#a58b80;stroke-width:1.5}.check{fill:#fffdf7;stroke:#718475;stroke-width:1.5}</style></defs>
+  <rect width="900" height="900" fill="#f7f6ef"/>
+  <text x="45" y="55" class="title">UI wireframe · service companion</text>
+  <text x="45" y="82" class="body">Conceptual layout reflecting the current single, scrollable service page</text>
+  <rect x="260" y="105" width="380" height="760" rx="30" class="frame"/>
+  <rect x="405" y="117" width="90" height="8" rx="4" fill="#879189"/>
+  <text x="290" y="155" class="brand">BETA SERVICE VEHICLE TOOL</text>
+  <text x="290" y="184" class="head">Vehicle Service Companion</text>
+  <text x="290" y="208" class="tiny">Inspect first. Confirm evidence. Keep service safe,</text><text x="290" y="224" class="tiny">affordable, and responsible.</text>
+  <rect x="285" y="240" width="330" height="47" rx="9" class="button"/>
+  <text x="450" y="260" text-anchor="middle" class="value">Adapter not connected</text><text x="450" y="278" text-anchor="middle" class="tiny">[ Connect adapter ]</text>
+  <rect x="285" y="298" width="330" height="150" rx="9" class="card"/>
+  <text x="302" y="323" class="head">Vehicle inspection</text>
+  <text x="302" y="350" class="label">Vehicle</text><text x="590" y="350" text-anchor="end" class="value">—</text>
+  <text x="302" y="376" class="label">VIN</text><text x="590" y="376" text-anchor="end" class="value">—</text>
+  <text x="302" y="402" class="label">Service reminder</text><text x="590" y="402" text-anchor="end" class="value">—</text>
+  <text x="302" y="428" class="label">Oil level / filter</text><text x="590" y="428" text-anchor="end" class="value">— / —</text>
+  <rect x="285" y="459" width="330" height="44" rx="9" class="button"/>
+  <text x="450" y="486" text-anchor="middle" class="value">[ Read vehicle and service data ]</text>
+  <rect x="285" y="515" width="330" height="151" rx="9" class="card"/>
+  <text x="302" y="540" class="head">Maintenance evidence</text>
+  <rect x="302" y="553" width="15" height="15" rx="3" class="check"/><text x="326" y="566" class="body">Oil filter replacement evidence</text>
+  <rect x="302" y="578" width="15" height="15" rx="3" class="check"/><text x="326" y="591" class="body">Post-service leak inspection</text>
+  <rect x="302" y="603" width="15" height="15" rx="3" class="check"/><text x="326" y="616" class="body">Waste oil contained for recycling</text>
+  <rect x="302" y="628" width="15" height="15" rx="3" class="check"/><text x="326" y="641" class="body">Used filter / packaging sorted</text>
+  <text x="302" y="658" class="tiny">Service work confirmation</text>
+  <rect x="285" y="678" width="330" height="102" rx="9" class="card"/>
+  <text x="302" y="703" class="head">Consumer guidance</text>
+  <text x="302" y="727" class="tiny">Safety · budget · environmental follow-up</text>
+  <text x="302" y="749" class="tiny">Audit-ready checklist summary and next action</text>
+  <text x="302" y="770" class="tiny">Vehicle details are session-only in this version</text>
+  <rect x="285" y="792" width="330" height="48" rx="9" class="disabled"/>
+  <text x="450" y="813" text-anchor="middle" class="value">[ Reset service reminder · disabled ]</text><text x="450" y="831" text-anchor="middle" class="tiny">Demo adapter is read-only</text>
+</svg>

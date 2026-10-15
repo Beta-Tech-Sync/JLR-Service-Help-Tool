@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" role="img" aria-labelledby="title desc">
+  <title id="title">Service companion architecture</title>
+  <desc id="desc">The MAUI service screen calls ServiceWorkflow. Capability and maintenance checks guard operations through the diagnostic adapter interface. The demo adapter is read-only; a future adapter is not implemented.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#45564d"/></marker>
+    <style>
+      text{font-family:Arial,sans-serif;fill:#26352e}.title{font-size:28px;font-weight:700}.label{font-size:18px;font-weight:700}.small{font-size:14px}.box{fill:#fffdf7;stroke:#64756a;stroke-width:2}.gate{fill:#f7e8d6;stroke:#a85f37;stroke-width:2}.safe{fill:#e8f0e8;stroke:#5f7b64;stroke-width:2}.muted{fill:#f1f1ec;stroke:#8b918b;stroke-width:2;stroke-dasharray:7 5}.line{fill:none;stroke:#45564d;stroke-width:2.5;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1000" height="650" fill="#f7f6ef"/>
+  <text x="40" y="52" class="title">Service companion · architecture</text>
+  <rect x="55" y="95" width="270" height="110" rx="14" class="box"/>
+  <text x="190" y="132" text-anchor="middle" class="label">MAUI service screen</text>
+  <text x="190" y="160" text-anchor="middle" class="small">Connect · vehicle data · checklist</text>
+  <text x="190" y="183" text-anchor="middle" class="small">Guidance · audit summary</text>
+  <rect x="365" y="95" width="275" height="110" rx="14" class="box"/>
+  <text x="502" y="132" text-anchor="middle" class="label">ServiceWorkflow</text>
+  <text x="502" y="160" text-anchor="middle" class="small">Connection and capability checks</text>
+  <text x="502" y="183" text-anchor="middle" class="small">Maintenance and catalog safety gates</text>
+  <rect x="680" y="95" width="265" height="110" rx="14" class="gate"/>
+  <text x="812" y="132" text-anchor="middle" class="label">IDiagnosticAdapter</text>
+  <text x="812" y="160" text-anchor="middle" class="small">Protocol / hardware boundary</text>
+  <text x="812" y="183" text-anchor="middle" class="small">Operations require declared capabilities</text>
+  <path d="M325 150h35" class="line"/><path d="M640 150h35" class="line"/>
+
+  <rect x="95" y="300" width="360" height="135" rx="14" class="safe"/>
+  <text x="275" y="338" text-anchor="middle" class="label">Service data and models</text>
+  <text x="275" y="368" text-anchor="middle" class="small">Vehicle identity · diagnostic codes</text>
+  <text x="275" y="393" text-anchor="middle" class="small">Maintenance evidence · service guidance</text>
+  <text x="275" y="418" text-anchor="middle" class="small">Catalog match is a lookup aid, not proof of support</text>
+  <path d="M450 205v65H275v25" class="line"/>
+
+  <rect x="545" y="300" width="355" height="135" rx="14" class="safe"/>
+  <text x="722" y="338" text-anchor="middle" class="label">Current demo adapter</text>
+  <text x="722" y="368" text-anchor="middle" class="small">Read-only sample identity and maintenance data</text>
+  <text x="722" y="393" text-anchor="middle" class="small">Reset operation throws; no vehicle write is sent</text>
+  <text x="722" y="418" text-anchor="middle" class="small">Capabilities: read enabled · reset disabled</text>
+  <path d="M812 205v95" class="line"/>
+
+  <rect x="185" y="500" width="630" height="95" rx="14" class="muted"/>
+  <text x="500" y="535" text-anchor="middle" class="label">Future adapter integration · not implemented</text>
+  <text x="500" y="563" text-anchor="middle" class="small">Vehicle writes remain disabled without independent validation and explicit safety controls.</text>
+  <text x="500" y="584" text-anchor="middle" class="small">No direct-connection or live-vehicle testing is represented here.</text>
+  <path d="M722 435v38" class="line"/>
+</svg>

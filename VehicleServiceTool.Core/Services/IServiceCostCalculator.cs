@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using VehicleServiceTool.Core.Models;
+using VehicleServiceTool.Models;
 
 namespace VehicleServiceTool.Core.Services
 {

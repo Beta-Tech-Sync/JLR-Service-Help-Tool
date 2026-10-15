@@ -1,6 +1,6 @@
-<<<<<<< HEAD
 using System;
-using System.Diagnostics;
+using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using VehicleServiceTool.Models;
@@ -9,31 +9,14 @@ using VehicleServiceTool.Services;
 namespace VehicleServiceTool.Tests;
 
 [TestClass]
-[DebuggerDisplay($"{{{nameof(GetDebuggerDisplay)}(),nq}}")]
-public sealed class ServiceResetWorkflowTests : IServiceResetWorkflowTests
-{
-    [TestMethod]
-    public void Vehicle_support_matrix_identifies_supported_vehicles()
-=======
-using VehicleServiceTool.Models;
-using System;
-using System.Collections.Generic;
-using System.Threading;
-using System.Threading.Tasks;
-using VehicleServiceTool.Services;
-using Xunit;
-
-namespace VehicleServiceTool.Tests;
-
 public sealed class ServiceWorkflowTests
 {
-    [Theory]
-    [InlineData("Discovery 4", "3.0 TDV6")]
-    [InlineData("Range Rover Sport", "5.0 V8")]
+    [DataTestMethod]
+    [DataRow("Discovery 4", "3.0 TDV6")]
+    [DataRow("Range Rover Sport", "5.0 V8")]
     public void Vehicle_catalog_matches_v6_and_v8_profiles_without_showing_manufacturer(
         string model,
         string engineType)
->>>>>>> 5cdc0fa41f38945e02c86c890e0e13d80697b204
     {
         var vehicle = new VehicleIdentity(
             VIN: "SALAA2V68GA123456",
@@ -43,17 +26,13 @@ public sealed class ServiceWorkflowTests
             EngineType: engineType,
             Transmission: "Automatic");
 
-        var catalog = new VehicleCatalog();
-        var supported = catalog.Find(vehicle);
+        var supported = new VehicleCatalog().Find(vehicle);
 
-<<<<<<< HEAD
-        Assert.IsTrue(supported);
-=======
-        Assert.NotNull(supported);
-        Assert.DoesNotContain(vehicle.Make, vehicle.DisplayName, StringComparison.OrdinalIgnoreCase);
+        Assert.IsNotNull(supported);
+        Assert.IsFalse(vehicle.DisplayName.Contains(vehicle.Make, StringComparison.OrdinalIgnoreCase));
     }
 
-    [Fact]
+    [TestMethod]
     public void Vehicle_catalog_rejects_unverified_engine_family()
     {
         var vehicle = new VehicleIdentity(
@@ -64,10 +43,10 @@ public sealed class ServiceWorkflowTests
             EngineType: "Unknown",
             Transmission: "Automatic");
 
-        Assert.Null(new VehicleCatalog().Find(vehicle));
+        Assert.IsNull(new VehicleCatalog().Find(vehicle));
     }
 
-    [Fact]
+    [TestMethod]
     public void Vehicle_catalog_rejects_unknown_model_year()
     {
         var vehicle = new VehicleIdentity(
@@ -78,8 +57,7 @@ public sealed class ServiceWorkflowTests
             EngineType: "3.0 TDV6",
             Transmission: "Automatic");
 
-        Assert.Null(new VehicleCatalog().Find(vehicle));
->>>>>>> 5cdc0fa41f38945e02c86c890e0e13d80697b204
+        Assert.IsNull(new VehicleCatalog().Find(vehicle));
     }
 
     [TestMethod]
@@ -96,15 +74,11 @@ public sealed class ServiceWorkflowTests
             WasteOilHandledSafely: true,
             OldPartsRecycled: true);
 
-<<<<<<< HEAD
         await Assert.ThrowsExceptionAsync<NotSupportedException>(() =>
-            workflow.ResetServiceCodesAsync(maintenance, disclaimerAccepted: true));
-=======
-        await Assert.ThrowsAsync<NotSupportedException>(() => 
             workflow.ResetServiceReminderAsync(maintenance, vehicleCatalogMatch: true));
     }
 
-    [Fact]
+    [TestMethod]
     public async Task Reset_is_blocked_until_consumer_safety_checks_are_complete()
     {
         var workflow = new ServiceWorkflow(new WritableAdapter());
@@ -118,15 +92,14 @@ public sealed class ServiceWorkflowTests
             WasteOilHandledSafely: true,
             OldPartsRecycled: false);
 
-        await Assert.ThrowsAsync<InvalidOperationException>(() =>
+        await Assert.ThrowsExceptionAsync<InvalidOperationException>(() =>
             workflow.ResetServiceReminderAsync(incompleteMaintenance, vehicleCatalogMatch: true));
     }
 
-    [Fact]
+    [TestMethod]
     public void Insight_report_balances_safety_budget_and_greenhouse_gases()
     {
         var workflow = new ServiceWorkflow(new WritableAdapter());
-
         var maintenance = new MaintenanceStatus(
             OilLevel: OilLevelStatus.Normal,
             OilFilter: ServiceEvidenceStatus.NotConfirmed,
@@ -137,10 +110,10 @@ public sealed class ServiceWorkflowTests
 
         var insight = workflow.BuildServiceInsight(maintenance, vehicleCatalogMatch: false);
 
-        Assert.Contains("Safety hold", insight.SafetySummary);
-        Assert.Contains("Budget", insight.BudgetSummary);
-        Assert.Contains("Greenhouse-gas", insight.EnvironmentalSummary);
-        Assert.False(insight.ResetRecommended);
+        StringAssert.Contains(insight.SafetySummary, "Safety hold");
+        StringAssert.Contains(insight.BudgetSummary, "Budget");
+        StringAssert.Contains(insight.EnvironmentalSummary, "Greenhouse-gas");
+        Assert.IsFalse(insight.ResetRecommended);
     }
 
     private sealed class WritableAdapter : IDiagnosticAdapter
@@ -156,10 +129,11 @@ public sealed class ServiceWorkflowTests
         }
 
         public Task<VehicleIdentity> ReadVehicleAsync(CancellationToken cancellationToken = default) =>
-            Task.FromResult(new VehicleIdentity("SALAA2V68GA123456", "Land Rover", "Discovery 4", 2013, "3.0 TDV6", "Automatic"));
+            Task.FromResult(new VehicleIdentity(
+                "SALAA2V68GA123456", "Land Rover", "Discovery 4", 2013, "3.0 TDV6", "Automatic"));
 
         public Task<IReadOnlyList<DiagnosticCode>> ReadFaultsAsync(CancellationToken cancellationToken = default) =>
-            Task.FromResult<IReadOnlyList<DiagnosticCode>>([]);
+            Task.FromResult<IReadOnlyList<DiagnosticCode>>(Array.Empty<DiagnosticCode>());
 
         public Task<MaintenanceStatus> ReadMaintenanceStatusAsync(CancellationToken cancellationToken = default) =>
             Task.FromResult(new MaintenanceStatus(
@@ -172,16 +146,5 @@ public sealed class ServiceWorkflowTests
 
         public Task<bool> ResetServiceReminderAsync(CancellationToken cancellationToken = default) =>
             Task.FromResult(true);
->>>>>>> 5cdc0fa41f38945e02c86c890e0e13d80697b204
-    }
-
-    private string GetDebuggerDisplay()
-    {
-        return NewMethod();
-
-        string NewMethod()
-        {
-            return ToString();
-        }
     }
 }
