@@ -7,5 +7,6 @@
     "search.useGlobalIgnoreFiles": true,
     "search.useIgnoreFiles": true,
     "search.useParentIgnoreFiles": true,
-    "workbench.editor.showTabs": "single"
+    "workbench.editor.showTabs": "single",
+    "python-envs.defaultEnvManager": "ms-python.python:system"
 }
