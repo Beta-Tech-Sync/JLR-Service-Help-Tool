@@ -17,7 +17,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="VehicleServiceTool.Core\VehicleServiceTool.Core.csproj" />
-    <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.20" />
+    <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.110" />
     <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#0B5D5E" />
     <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#F4F1EA" BaseSize="128,128" />
     <MauiImage Include="Resources\Images\*" />
