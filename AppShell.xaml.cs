@@ -1,9 +1,10 @@
-namespace VehicleServiceTool;
-
-public partial class AppShell : Shell
+namespace VehicleServiceTool
 {
-    public AppShell()
+    public partial class AppShell : Shell
     {
-        InitializeComponent();
+        public AppShell()
+        {
+            InitializeComponent();
+        }
     }
 }

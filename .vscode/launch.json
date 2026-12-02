@@ -1,93 +1,98 @@
 {
+    "version": "0.2.0",
     "configurations": [
-        
-
         {
-            "type": "java",
-            "name": "Launch Java Program",
-            "request": "launch",
-            "mainClass": ""
+            "name": ".NET Core Attach",
+            "type": "coreclr",
+            "request": "attach"
         },
         {
             "name": "C#: <project-name> Debug",
-            "projectPath": "${workspaceFolder}/<relative-path-to-project-folder><project-name>.csproj",
+            "type": "dotnet",
             "request": "launch",
-            "type": "dotnet"
+            "projectPath": "${workspaceFolder}/<relative-path-to-project-folder><project-name>.csproj"
         },
         {
-            "args": [],
-            "cwd": "${workspaceFolder}",
-            "env": {
-                "ASPNETCORE_ENVIRONMENT": "Development"
-            },
-            "name": ".NET Core Launch (web)",
-            "preLaunchTask": "build",
-            "program": "${workspaceFolder}/bin/Debug/<target-framework>/<project-name.dll>",
+            "name": "Launch Integrated Browser",
             "request": "launch",
-            "serverReadyAction": {
-                "action": "openExternally",
-                "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
-            },
-            "sourceFileMap": {
-                "/Views": "${workspaceFolder}/Views"
-            },
-            "stopAtEntry": false,
-            "type": "coreclr"
-        },
-        {
-            "cwd": "${workspaceFolder}",
-            "hosted": true,
-            "name": "Launch and Debug Hosted Blazor WebAssembly App",
-            "program": "${workspaceFolder}/bin/Debug/<target-framework>/<project-name.dll>",
-            "request": "launch",
-            "type": "blazorwasm"
-        },
-        {
-            "type": "java",
-            "mainClass": "",
-            "name": "Launch Java Program",
-            "request": "launch"
+            "type": "editor-browser",
+            "url": "http://localhost:${input:appPort}",
+            "webRoot": "${workspaceFolder}/wwwroot"
         },
         {
             "name": "Attach to Integrated Browser",
             "request": "attach",
             "type": "editor-browser",
-            "webRoot": "${workspaceFolder}"
+            "webRoot": "${workspaceFolder}/wwwroot"
         },
         {
-            "name": "Attach by Process ID",
-            "processId": "${command:PickJavaProcess}",
-            "request": "attach",
-            "type": "java"
+            "name": "C#: VehicleServiceTool Debug",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/VehicleServiceTool.csproj"
         },
         {
             "name": ".NET Core Attach",
-            "request": "attach",
-            "type": "coreclr"
-        },
-        {
-            "type": "node",
-            "name": "Containers: Attach to Node",
-            "remoteRoot": "/usr/src/app",
+            "type": "coreclr",
             "request": "attach"
         },
         {
-            "args": [],
-            "console": "internalConsole",
-            "cwd": "${workspaceFolder}",
-            "name": ".NET Core Launch (console)",
-            "preLaunchTask": "dotnet: build",
-            "program": "${workspaceFolder}/bin/Debug/<target-framework>/<project-name.dll>",
+            "type": "pwa-msedge",
+            "name": "Launch Microsoft Edge",
             "request": "launch",
-            "stopAtEntry": false,
-            "type": "coreclr"
+            "runtimeArgs": [
+                "--remote-debugging-port=9222"
+            ],
+            "url": "c:\\Users\\Tony\\.vscode\\extensions\\ms-edgedevtools.vscode-edge-devtools-2.1.12\\out\\startpage\\index.html", // Provide your project's url to finish configuring
+            "presentation": {
+                "hidden": true
+            }
         },
         {
-            "name": "C#: <project-name> Debug",
-            "projectPath": "${workspaceFolder}/<relative-path-to-project-folder><project-name>.csproj",
+            "type": "pwa-msedge",
+            "name": "Launch Microsoft Edge in headless mode",
             "request": "launch",
-            "type": "dotnet"
+            "runtimeArgs": [
+                "--headless",
+                "--remote-debugging-port=9222"
+            ],
+            "url": "c:\\Users\\Tony\\.vscode\\extensions\\ms-edgedevtools.vscode-edge-devtools-2.1.12\\out\\startpage\\index.html", // Provide your project's url to finish configuring
+            "presentation": {
+                "hidden": true
+            }
+        },
+        {
+            "type": "vscode-edge-devtools.debug",
+            "name": "Open Edge DevTools",
+            "request": "attach",
+            "url": "c:\\Users\\Tony\\.vscode\\extensions\\ms-edgedevtools.vscode-edge-devtools-2.1.12\\out\\startpage\\index.html", // Provide your project's url to finish configuring
+            "presentation": {
+                "hidden": true
+            }
         }
     ],
-    "version": "0.2.0"
+    "inputs": [
+        {
+            "id": "appPort",
+            "type": "promptString",
+            "description": "Port the app is running on (see Properties/launchSettings.json applicationUrl)",
+            "default": "8080"
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Launch Edge Headless and attach DevTools",
+            "configurations": [
+                "Launch Microsoft Edge in headless mode",
+                "Open Edge DevTools"
+            ]
+        },
+        {
+            "name": "Launch Edge and attach DevTools",
+            "configurations": [
+                "Launch Microsoft Edge",
+                "Open Edge DevTools"
+            ]
+        }
+    ]
 }

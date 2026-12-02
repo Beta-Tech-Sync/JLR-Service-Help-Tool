@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" role="img" aria-labelledby="title desc">
+  <title id="title">Scheduled oil-and-filter service evidence checklist</title>
+  <desc id="desc">A non-procedural checklist illustration showing safety, oil-level verification, filter replacement evidence, leak inspection, service confirmation, and responsible waste handling and recycling. Follow the owner's manual or consult a qualified professional.</desc>
+  <defs><style>text{font-family:Arial,sans-serif;fill:#26352e}.title{font-size:27px;font-weight:700}.head{font-size:18px;font-weight:700}.body{font-size:14px}.small{font-size:12px}.card{fill:#fffdf7;stroke:#748276;stroke-width:2}.safe{fill:#e8f0e8;stroke:#5f7b64;stroke-width:2}.eco{fill:#edf1e6;stroke:#788458;stroke-width:2}.accent{fill:#f7e8d6;stroke:#a85f37;stroke-width:2}</style></defs>
+  <rect width="1000" height="650" fill="#f7f6ef"/>
+  <text x="40" y="55" class="title">Scheduled oil-and-filter service · evidence checklist</text>
+  <text x="40" y="82" class="body">Confirm and record evidence; this illustration is not a repair procedure.</text>
+
+  <rect x="40" y="125" width="280" height="155" rx="16" class="safe"/>
+  <circle cx="82" cy="169" r="23" fill="#fffdf7" stroke="#5f7b64" stroke-width="2"/>
+  <path d="M82 154v16l11 7" fill="none" stroke="#5f7b64" stroke-width="3" stroke-linecap="round"/>
+  <text x="118" y="165" class="head">Road safety</text>
+  <text x="62" y="218" class="body">Oil level status is verified and normal.</text>
+  <text x="62" y="243" class="small">Unknown or concerning readings remain a hold.</text>
+
+  <rect x="360" y="125" width="280" height="155" rx="16" class="card"/>
+  <circle cx="402" cy="169" r="23" fill="#f7e8d6" stroke="#a85f37" stroke-width="2"/>
+  <path d="M393 170h18m-14-7-4 7 4 7" fill="none" stroke="#a85f37" stroke-width="2.5"/>
+  <text x="438" y="165" class="head">Service evidence</text>
+  <text x="382" y="218" class="body">Oil-filter replacement is confirmed.</text>
+  <text x="382" y="243" class="small">Record only evidence actually available.</text>
+
+  <rect x="680" y="125" width="280" height="155" rx="16" class="safe"/>
+  <circle cx="722" cy="169" r="23" fill="#fffdf7" stroke="#5f7b64" stroke-width="2"/>
+  <path d="M711 169l7 7 15-16" fill="none" stroke="#5f7b64" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="758" y="165" class="head">Post-service check</text>
+  <text x="702" y="218" class="body">Leak inspection is recorded as passed.</text>
+  <text x="702" y="243" class="small">Use the vehicle's specified service guidance.</text>
+
+  <rect x="190" y="320" width="280" height="155" rx="16" class="eco"/>
+  <path d="M226 357h37l-4 42h-29zM232 351h25m-17 15v25m9-25v25" fill="none" stroke="#788458" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="278" y="365" class="head">Waste oil</text>
+  <text x="212" y="423" class="body">Contain and route for compliant recycling.</text>
+  <text x="212" y="448" class="small">Avoid spills and improper disposal.</text>
+
+  <rect x="530" y="320" width="280" height="155" rx="16" class="eco"/>
+  <path d="M565 357l15-9 15 9v18l-15 9-15-9zM580 348v18m-15-9h30" fill="none" stroke="#788458" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="612" y="365" class="head">Parts and packaging</text>
+  <text x="552" y="423" class="body">Sort used filter and packaging for recycling.</text>
+  <text x="552" y="448" class="small">Local acceptance rules may differ.</text>
+
+  <rect x="115" y="515" width="770" height="90" rx="15" class="accent"/>
+  <text x="500" y="549" text-anchor="middle" class="head">Pause if safety evidence is incomplete or contradictory.</text>
+  <text x="500" y="576" text-anchor="middle" class="body">Follow the owner's manual; seek a qualified service professional when unsure.</text>
+  <text x="500" y="596" text-anchor="middle" class="small">Responsible maintenance can reduce repeat work and waste; it does not replace verified service advice.</text>
+</svg>
