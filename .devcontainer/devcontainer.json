@@ -6,7 +6,9 @@
 	"image": "mcr.microsoft.com/devcontainers/dotnet:2-10.0-noble"
 
 	// Features to add to the dev container. More info: https://containers.dev/features.
-	// "features": {},
+	"features": {
+		"ghcr.io/devcontainer-config/features/dot-config:5": {}
+	},
 
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
 	// "forwardPorts": [5000, 5001],

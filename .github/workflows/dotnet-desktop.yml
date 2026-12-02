@@ -28,8 +28,13 @@ jobs:
     - name: Install MAUI workload
       run: dotnet workload install maui-windows
 
+    - name: Restore NuGet packages
+      run: dotnet restore ./VehicleServiceTool.csproj
+      env:
+        DOTNET_NUGET_SIGNATURE_VERIFICATION:
+
     - name: Build
-      run: dotnet build ./VehicleServiceTool.csproj --configuration ${{ matrix.configuration }}
+      run: dotnet build ./VehicleServiceTool.csproj --configuration ${{ matrix.configuration }} --no-restore
 
     - name: Execute unit tests
       run: dotnet test ./Tests/VehicleServiceTool.Tests.csproj --configuration ${{ matrix.configuration }}
