@@ -1,23 +1,12 @@
 {
-    "chat.tools.terminal.autoApprove": {
-        "/^dotnet --list-sdks$/": {
-            "approve": true,
-            "matchCommandLine": true
-        },
-        "dotnet test": true,
-        "/^dotnet workload restore 2>&1$/": {
-            "approve": true,
-            "matchCommandLine": true
-        },
-        "ForEach-Object": true,
-        "Copy-Item": true,
-        "ren": true,
-        "dotnet clean": true,
-        "git commit": true
-    },
-    "dotnet.defaultSolution": "VehicleServiceTool.sln",
+    "dotnet.defaultSolution": "JLR-Service-Help-Tool.sln",
     "files.autoSave": "onWindowChange",
     "files.exclude": {
         "": true
-    }
+    },
+    "search.useGlobalIgnoreFiles": true,
+    "search.useIgnoreFiles": true,
+    "search.useParentIgnoreFiles": true,
+    "workbench.editor.showTabs": "single",
+    "python-envs.defaultEnvManager": "ms-python.python:system"
 }

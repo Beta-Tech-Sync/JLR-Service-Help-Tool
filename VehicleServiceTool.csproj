@@ -1,19 +1,24 @@
-<Project Sdk="Microsoft.NET.Sdk.Maui">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0-windows10.0.19041</TargetFramework>
     <OutputType>Exe</OutputType>
     <RootNamespace>VehicleServiceTool</RootNamespace>
     <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <ApplicationTitle>BETA Service Vehicle Tool v0.25</ApplicationTitle>
     <ApplicationId>com.example.vehicle.service.tool</ApplicationId>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <WindowsPackageType>None</WindowsPackageType>
+    <GenerateAppxPackageOnBuild>false</GenerateAppxPackageOnBuild>
+    <UserSecretsId>74de8a07-8e8f-41fb-aeb0-cfa3b75c5176</UserSecretsId>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="VehicleServiceTool.Core\VehicleServiceTool.Core.csproj" />
-    <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.20" />
+    <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.110" />
     <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#0B5D5E" />
     <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#F4F1EA" BaseSize="128,128" />
     <MauiImage Include="Resources\Images\*" />
@@ -22,7 +27,7 @@
   </ItemGroup>
   <!-- Exclude test files from the main app project (Tests are a separate test project in Tests\) -->
   <ItemGroup>
-    <Compile Remove="Tests\**\*.cs" />
+    <Compile Remove="Tests\**\*.cs;VehicleServiceTool.Core\**\*.cs;PowerToys\**\*.cs;**\obj\**\*.cs;**\bin\**\*.cs" />
     <None Remove="Tests\**\*.xaml" />
   </ItemGroup>
 </Project>
