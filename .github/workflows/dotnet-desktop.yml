@@ -16,10 +16,6 @@ jobs:
 
     runs-on: windows-latest
 
-    env:
-      USERPROFILE: ${{ github.workspace }}\profile
-      NUGET_PACKAGES: ${{ github.workspace }}\.nuget\packages
-
     steps:
     - name: Checkout
       uses: actions/checkout@v4
@@ -35,7 +31,7 @@ jobs:
     - name: Restore NuGet packages
       run: dotnet restore ./VehicleServiceTool.csproj
       env:
-        DOTNET_NUGET_SIGNATURE_VERIFICATION: false
+        DOTNET_NUGET_SIGNATURE_VERIFICATION:
 
     - name: Build
       run: dotnet build ./VehicleServiceTool.csproj --configuration ${{ matrix.configuration }} --no-restore
